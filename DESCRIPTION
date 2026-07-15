@@ -1,14 +1,16 @@
-Package: pubertyplot
+Package: tanner
 Type: Package
-Title: pubertyplot
-Version: 1.4.0
-Date: 2026-06-29
-Author: Jeroen Ooms, Stef van Buuren
-Maintainer: Jeroen Ooms <jeroen.ooms@stat.ucla.edu>
-Description: Packaged up version of the puberty plot webapp. Provides
-    functions and reference data to plot Tanner pubertal stage
-    measurements against the Dutch 1997 references and to express
-    them as standard deviation scores.
+Title: Puberty Stage Line Diagrams and SDS for Tanner Pubertal Stages
+Version: 1.5.0
+Date: 2026-07-15
+Author: Stef van Buuren, Jeroen Ooms
+Maintainer: Stef van Buuren <stef.vanbuuren@tno.nl>
+Description: Plots Tanner pubertal stage measurements (genital, pubic hair,
+    testicular volume, breast, menarche) against Dutch 1997 growth-study
+    references as stage line diagrams, and converts observed stages to
+    age-conditional standard deviation scores (SDS). Testicular volume can
+    be entered as a raw orchidometer reading in ml. Implements the method
+    of van Buuren and Ooms (2009) <doi:10.1002/sim.3567>.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:

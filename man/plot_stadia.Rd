@@ -12,7 +12,7 @@ plot_stadia(
   colors = c("blue", "green", "red"),
   overlay = FALSE,
   ovsex = "M",
-  ref = pubertyplot::pub.ref.lines,
+  ref = tanner::pub.ref.lines,
   title = "Tanner pubertal stages - Patient ",
   padid = TRUE
 )

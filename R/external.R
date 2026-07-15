@@ -43,7 +43,7 @@ plot_stadia <- function(
   colors = c("blue", "green", "red"),
   overlay = FALSE,
   ovsex = "M",
-  ref = pubertyplot::pub.ref.lines,
+  ref = tanner::pub.ref.lines,
   title = "Tanner pubertal stages - Patient ",
   padid = TRUE
 ) {
@@ -488,7 +488,7 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
 #' @examples
 #' # reference ages and genital stage percentile curves for boys
 #' refx <- seq(8, 21, 0.25)
-#' refy <- pubertyplot::pub.ref.lines$gen[, -1]
+#' refy <- tanner::pub.ref.lines$gen[, -1]
 #'
 #' # a boy observed at G1 at age 10, still G1 at age 11, then G3 at age 13
 #' patx <- c(10, 11, 13)
@@ -740,7 +740,7 @@ tnologo <- function(
 #' @return A numeric vector of SDS values, one per element of \code{age}.
 #' @export
 #' @importFrom stats approx qnorm
-calculateSDS <- function(age, stage, type, ref = pubertyplot::pub.ref) {
+calculateSDS <- function(age, stage, type, ref = tanner::pub.ref) {
   # calculates the SDS
   # age - vector of patient ages
   # stage - vector of patient stages (tv: raw ml, not a bead index)

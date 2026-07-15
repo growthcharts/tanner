@@ -1,4 +1,4 @@
-# pubertyplot
+# tanner
 
 Tools to plot Tanner pubertal stage measurements against the Dutch 1997
 references and express them as standard deviation scores (SDS).
@@ -39,7 +39,7 @@ For the original production deployment (Apache + rApache), see
 ```r
 # from GitHub
 install.packages("devtools")
-devtools::install_github("stefvanbuuren/pubertyplot")
+devtools::install_github("growthcharts/tanner")
 ```
 
 Or from a local clone:
@@ -59,7 +59,7 @@ Dutch 1997 reference percentiles. Here's a boy followed from age 9 to 15,
 tracked on genital stage, pubic hair stage, and testicular volume:
 
 ```r
-library(pubertyplot)
+library(tanner)
 
 # tv is the raw testicular volume in ml -- any value, not just the 12
 # Prader orchidometer beads (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25)
@@ -97,7 +97,7 @@ percentiles (`pub.ref`). `type` is one of `"gen"`, `"phb"`, `"tv"`, `"bre"`,
 `"phg"` or `"men"`.
 
 ```r
-library(pubertyplot)
+library(tanner)
 
 # a single measurement: a 12-year-old boy at genital stage 3
 calculateSDS(age = 12, stage = 3, type = "gen")
@@ -259,7 +259,7 @@ CSV/TXT alongside the PDF.
 Doing the same thing from plain R, without the web app, looks like:
 
 ```r
-library(pubertyplot)
+library(tanner)
 
 mydata <- read.csv("inst/webapps/pubertypro/demo.csv")
 names(mydata) <- tolower(names(mydata))
@@ -282,14 +282,14 @@ The original deployment runs the webapps behind Apache with
 [rApache](https://github.com/jeffreyhorner/rApache):
 
 ```sh
-# install R and the pubertyplot package
-R CMD INSTALL pubertyplot_1.4.0.tar.gz
+# install R and the tanner package
+R CMD INSTALL tanner_1.5.0.tar.gz
 
 # install rapache, e.g. using the package
 sudo apt-get install libapache2-mod-r-base
 
 # copy the site file from the package and activate
-sudo cp -Rf /usr/local/lib/R/site-library/pubertyplot/sites-available/puberty /etc/apache2/sites-available
+sudo cp -Rf /usr/local/lib/R/site-library/tanner/sites-available/puberty /etc/apache2/sites-available
 sudo a2ensite puberty
 
 # restart apache

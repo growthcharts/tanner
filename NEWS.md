@@ -1,4 +1,11 @@
-# pubertyplot (development version)
+# tanner 1.5.0
+
+## Package renamed
+
+* The package was renamed from `pubertyplot` to `tanner`, and the GitHub
+  repository moved to `growthcharts/tanner`. Update `library(pubertyplot)`
+  calls to `library(tanner)`, and `devtools::install_github(...)` calls to
+  point at `growthcharts/tanner`.
 
 ## Data corrections
 

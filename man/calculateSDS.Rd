@@ -4,7 +4,7 @@
 \alias{calculateSDS}
 \title{Calculate the standard deviation score (SDS) of a pubertal stage}
 \usage{
-calculateSDS(age, stage, type, ref = pubertyplot::pub.ref)
+calculateSDS(age, stage, type, ref = tanner::pub.ref)
 }
 \arguments{
 \item{age}{Vector of patient ages.}

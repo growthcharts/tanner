@@ -1,4 +1,4 @@
-library(pubertyplot)
+library(tanner)
 
 # pub.ref.1997.txt holds the original S-Plus-fitted percentiles (kept for
 # provenance only; superseded below). Its testis-volume (tv) columns were

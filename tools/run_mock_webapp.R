@@ -1,8 +1,8 @@
-## Local mock server for the pubertyplot "puberty" and "pubertypro" webapps.
+## Local mock server for the tanner "puberty" and "pubertypro" webapps.
 ##
 ## Lets you try out the web frontends in inst/webapps without setting up
 ## Apache + rApache. Serves the static HTML/JS/CSS and answers the AJAX
-## endpoints by calling pubertyplot's exported handlers directly, faking
+## endpoints by calling tanner's exported handlers directly, faking
 ## the GET/POST/FILES/setContentType globals that rApache normally injects.
 ##
 ## Usage (from anywhere):
@@ -11,7 +11,7 @@
 ##   source("tools/run_mock_webapp.R")
 ##
 ## Requires: R, the httpuv package, and either devtools (to load the
-## package from source) or pubertyplot already installed.
+## package from source) or tanner already installed.
 
 if (!requireNamespace("httpuv", quietly = TRUE)) {
   stop(
@@ -48,11 +48,11 @@ if (file.exists(file.path(pkgroot, "DESCRIPTION"))) {
       "Install it with: install.packages(\"devtools\")"
     )
   }
-} else if (requireNamespace("pubertyplot", quietly = TRUE)) {
-  library(pubertyplot)
+} else if (requireNamespace("tanner", quietly = TRUE)) {
+  library(tanner)
 } else {
   stop(
-    "Could not find the pubertyplot package source, and it is not ",
+    "Could not find the tanner package source, and it is not ",
     "installed.\nRun this script from inside a clone of the repo, or ",
     "install the package first."
   )
@@ -71,7 +71,7 @@ webroots <- list(
 ## platforms without a writable "/tmp" (e.g. Windows).
 plotdumpdir <- file.path(tempdir(), "plotfiles")
 dir.create(plotdumpdir, showWarnings = FALSE, recursive = TRUE)
-assignInNamespace("plotdumpdir", plotdumpdir, ns = "pubertyplot")
+assignInNamespace("plotdumpdir", plotdumpdir, ns = "tanner")
 
 setContentType <<- function(type) invisible(NULL)
 
@@ -199,7 +199,7 @@ handle_pubertyupload <- function(req) {
   tmp <- tempfile()
   writeBin(part$content, tmp)
   FILES <<- list(datafile = list(name = part$filename, tmp_name = tmp))
-  out <- capture.output(pubertyplot::upload_tryCatch_pro())
+  out <- capture.output(tanner::upload_tryCatch_pro())
   list(
     status = 200L,
     headers = list("Content-Type" = "text/html"),
@@ -212,7 +212,7 @@ handle_pubertyproplot <- function(req) {
   body_str <- rawToChar(body_raw)
   params <- parse_query(body_str)
   POST <<- params
-  out <- capture.output(pubertyplot::plotterpro())
+  out <- capture.output(tanner::plotterpro())
   list(
     status = 200L,
     headers = list("Content-Type" = "text/html"),
@@ -225,7 +225,7 @@ handle_pubertyplot <- function(req) {
   # GET$gender etc. are indexed with [1] in plotter(), so wrap each
   # value in a one-element vector to mimic rApache's GET list.
   GET <<- lapply(params, function(v) v)
-  out <- capture.output(pubertyplot::plotter())
+  out <- capture.output(tanner::plotter())
   list(
     status = 200L,
     headers = list("Content-Type" = "text/plain"),
