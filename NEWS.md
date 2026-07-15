@@ -1,0 +1,76 @@
+# pubertyplot (development version)
+
+## Data corrections
+
+* Replaced the bundled testicular-volume reference data with a corrected R
+  refit (`pub.ref.1997r.txt`). The previously shipped `pub.ref.1997.txt` was
+  an older S-Plus fit that the original 2008 fitting script's own validation
+  had already flagged as containing errors in the `tv` (testicular volume)
+  curves — some `tv` percentiles were missing entirely at younger ages. The
+  refit's genital-stage percentiles match Table 5 of van Buuren (2014,
+  *Statistical Methods in Medical Research*) exactly. `pub.ref` and
+  `pub.ref.lines` were rebuilt from the corrected data via
+  `data-raw/R/create_references.R`.
+
+* `pub.ref$tv` / `pub.ref.lines$tv` now carry the full 12-point testicular
+  volume scale (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25 ml), up from 7
+  columns previously.
+
+## Testicular volume is now recorded directly in ml
+
+* `calculateSDS()` and `plot_stadia()` previously required `tv` to be
+  recoded from a raw ml reading into a bead-index (1-8, then later 1-12) by
+  hand before use. `tv` is now passed as the raw **ml** value directly — no
+  recoding step required — and `calculateSDS()` correctly interpolates
+  readings that fall *between* Prader orchidometer beads (e.g. 11 ml or
+  16 ml), rather than requiring one of the 12 standard bead volumes.
+  `plot_stadia()` traces the trajectory along the nearest reference curve
+  for the same off-bead readings.
+
+* Removed the manual `tv` recoding tables from `plotter()`, `plotterpro()`
+  and the README examples, since they are no longer needed.
+
+* `upload_tryCatch_pro()`'s upload validation for `tv` now accepts any
+  plausible ml reading (0-30) instead of rejecting anything outside the old
+  fixed bead list.
+
+* The single-patient web app's testicular volume dropdown
+  (`inst/webapps/puberty/puberty.js`) now offers the correct 12 Prader bead
+  volumes (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25), replacing the previous
+  incomplete/incorrect 8-value list.
+
+* Regenerated the bundled demo data (`inst/webapps/pubertypro/demo.csv`,
+  `demo.txt`, `demo.sav`) with `tv` values spanning the corrected 12-point
+  scale, including off-bead readings, since the original demo values were
+  from a different orchidometer scale and no longer matched the corrected
+  reference data.
+
+* Fixed the testis reference lines and labels in `plot_stadia()` /
+  `plot_stadia_lines()`, which still only drew 8 of the 12 reference curves
+  and labeled them with the old bead volumes.
+
+## Documentation
+
+* Added a runnable `@examples` block to `findXY()`.
+* Rewrote the README with a plain-R SDS calculation walkthrough, a local
+  mock web server (see below) for trying out the browser frontends without
+  Apache/rApache, a bulk-plotting walkthrough for Puberty Pro, a citation
+  for the underlying method (van Buuren & Ooms, 2009, *Statistics in
+  Medicine*), GitHub install instructions, and an embedded example chart.
+* Documented all exported functions and data objects with roxygen2
+  (`R/data.R`, man pages for every exported function).
+* Bumped the minimum R version to 3.5.0, required by the version-3
+  serialization format used by the rebuilt `.rda` data files.
+
+## Developer-facing changes
+
+* Added `tools/run_mock_webapp.R`, a local server (via httpuv) that serves
+  the `puberty` and `pubertypro` browser frontends and answers their AJAX
+  endpoints without needing a real Apache + rApache deployment.
+* Fixed the mock server writing generated plots to the wrong directory
+  (it overrode a global `plotdumpdir` rather than the package-namespace
+  variable that `plotter()`/`plotterpro()` actually read from).
+* Renamed dotted function names (e.g. `plot.stadia`) to underscore form
+  (`plot_stadia`) to avoid the misleading appearance of S3 methods.
+* Replaced `T`/`F` with `TRUE`/`FALSE` in default arguments and call sites.
+* Applied the AIR formatter across the R source.
