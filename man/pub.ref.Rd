@@ -14,7 +14,11 @@ A list with six components, one per pubertal stage variable:
 \source{
 Fredriks AM, van Buuren S, Burgmeijer RJ, et al. (2000).
   Continuing positive secular growth change in The Netherlands 1955-1997.
-  \emph{Pediatric Research}, 47(3), 316-323.
+  \emph{Pediatric Research}, 47(3), 316-323. Percentiles were refit in R
+  from \code{data-raw/data/pub.ref.1997r.txt}, correcting testis-volume
+  (\code{tv}) fitting errors present in the original S-Plus-fitted
+  \code{pub.ref.1997.txt}; the genital-stage columns match Table 5 of
+  van Buuren (2014), \emph{Statistical Methods in Medical Research}.
 }
 \usage{
 pub.ref

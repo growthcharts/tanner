@@ -13,6 +13,6 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
     foreign,
-    R (>= 2.10)
+    R (>= 3.5.0)
 LazyData: true
 RoxygenNote: 7.3.3
