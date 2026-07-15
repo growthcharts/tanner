@@ -61,15 +61,15 @@ tracked on genital stage, pubic hair stage, and testicular volume:
 ```r
 library(pubertyplot)
 
-# tv must be given as the 1-8 stage index here, not raw ml -- see
-# "Boys: gen / phb / tv" below for the ml -> stage recoding
+# tv is the raw testicular volume in ml -- any value, not just the 12
+# Prader orchidometer beads (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25)
 mydata <- data.frame(
   id  = 1,
   age = c(9, 10.5, 12, 13.5, 15),
   sex = "M",
   gen = c(1, 2, 3, 4, 5),
   phb = c(1, 2, 3, 4, 4),
-  tv  = c(1, 2, 4, 5, 7),
+  tv  = c(2, 4, 9, 12, 20),
   bre = NA, phg = NA, men = NA
 )
 
@@ -122,9 +122,11 @@ girls$SDS_men <- round(calculateSDS(girls$age, girls$men, "men"), 2)
 ### Boys: gen / phb / tv
 
 `gen` and `phb` are coded 1–5 and can be used as-is. `tv` (testicular volume)
-is special: it's normally recorded in **ml** (2, 3, 4, 8, 12, 16, 20 or 25),
-but `calculateSDS()` expects the **consecutive stage index 1–8** that those ml
-values map to. Recode it first:
+is recorded in **ml**, typically read off a 12-point Prader orchidometer
+(1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20 or 25), but `calculateSDS()` and
+`plot_stadia()` accept **any** ml value directly — including readings between
+Prader beads (e.g. 11 or 16 ml) — by interpolating between the surrounding
+reference percentiles. No recoding needed:
 
 ```r
 boys <- read.csv("inst/webapps/pubertypro/demo.csv")
@@ -132,23 +134,10 @@ names(boys) <- tolower(names(boys))
 boys$age <- as.numeric(gsub(",", ".", boys$age))
 boys <- boys[boys$sex == "M", ]
 
-tv_stage <- boys$tv
-tv_stage[!is.na(tv_stage) & tv_stage == 2]  <- 1
-tv_stage[!is.na(tv_stage) & tv_stage == 3]  <- 2
-tv_stage[!is.na(tv_stage) & tv_stage == 4]  <- 3
-tv_stage[!is.na(tv_stage) & tv_stage == 8]  <- 4
-tv_stage[!is.na(tv_stage) & tv_stage == 12] <- 5
-tv_stage[!is.na(tv_stage) & tv_stage == 16] <- 6
-tv_stage[!is.na(tv_stage) & tv_stage == 20] <- 7
-tv_stage[!is.na(tv_stage) & tv_stage == 25] <- 8
-
 boys$SDS_gen <- round(calculateSDS(boys$age, boys$gen, "gen"), 2)
 boys$SDS_phb <- round(calculateSDS(boys$age, boys$phb, "phb"), 2)
-boys$SDS_tv  <- round(calculateSDS(boys$age, tv_stage, "tv"), 2)
+boys$SDS_tv  <- round(calculateSDS(boys$age, boys$tv, "tv"), 2)
 ```
-
-Keep the original `tv` column (in ml) in your output — only the value passed
-to `calculateSDS()` needs recoding, not the data you save or display.
 
 > Note: an age/stage combination can fall outside the plottable range (the
 > SDS is effectively ±Inf for an extreme outlier, e.g. genital stage 1 at age
@@ -167,20 +156,9 @@ mydata <- read.csv("inst/webapps/pubertypro/demo.csv")
 names(mydata) <- tolower(names(mydata))
 mydata$age <- as.numeric(gsub(",", ".", mydata$age))
 
-# tv: ml -> 1-8 stage index, only for the calculateSDS() call
-tv_stage <- mydata$tv
-tv_stage[!is.na(tv_stage) & tv_stage == 2]  <- 1
-tv_stage[!is.na(tv_stage) & tv_stage == 3]  <- 2
-tv_stage[!is.na(tv_stage) & tv_stage == 4]  <- 3
-tv_stage[!is.na(tv_stage) & tv_stage == 8]  <- 4
-tv_stage[!is.na(tv_stage) & tv_stage == 12] <- 5
-tv_stage[!is.na(tv_stage) & tv_stage == 16] <- 6
-tv_stage[!is.na(tv_stage) & tv_stage == 20] <- 7
-tv_stage[!is.na(tv_stage) & tv_stage == 25] <- 8
-
 mydata$SDS_gen <- round(calculateSDS(mydata$age, mydata$gen, "gen"), 2)
 mydata$SDS_phb <- round(calculateSDS(mydata$age, mydata$phb, "phb"), 2)
-mydata$SDS_tv  <- round(calculateSDS(mydata$age, tv_stage,    "tv"),  2)
+mydata$SDS_tv  <- round(calculateSDS(mydata$age, mydata$tv,  "tv"),  2)
 mydata$SDS_bre <- round(calculateSDS(mydata$age, mydata$bre, "bre"), 2)
 mydata$SDS_phg <- round(calculateSDS(mydata$age, mydata$phg, "phg"), 2)
 mydata$SDS_men <- round(calculateSDS(mydata$age, mydata$men, "men"), 2)
@@ -286,17 +264,6 @@ library(pubertyplot)
 mydata <- read.csv("inst/webapps/pubertypro/demo.csv")
 names(mydata) <- tolower(names(mydata))
 mydata$age <- as.numeric(gsub(",", ".", mydata$age))
-
-# plot_stadia() expects tv as a 1-8 stage index, not raw ml -- see the
-# recoding note in the "Boys: gen / phb / tv" section above
-mydata$tv[!is.na(mydata$tv) & mydata$tv == 2]  <- 1
-mydata$tv[!is.na(mydata$tv) & mydata$tv == 3]  <- 2
-mydata$tv[!is.na(mydata$tv) & mydata$tv == 4]  <- 3
-mydata$tv[!is.na(mydata$tv) & mydata$tv == 8]  <- 4
-mydata$tv[!is.na(mydata$tv) & mydata$tv == 12] <- 5
-mydata$tv[!is.na(mydata$tv) & mydata$tv == 16] <- 6
-mydata$tv[!is.na(mydata$tv) & mydata$tv == 20] <- 7
-mydata$tv[!is.na(mydata$tv) & mydata$tv == 25] <- 8
 
 pdf("all_patients.pdf", paper = "a4r", width = 11.67, height = 8.27)
 plot_stadia(
