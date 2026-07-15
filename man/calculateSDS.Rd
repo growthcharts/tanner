@@ -9,7 +9,14 @@ calculateSDS(age, stage, type, ref = pubertyplot::pub.ref)
 \arguments{
 \item{age}{Vector of patient ages.}
 
-\item{stage}{Vector of patient stages.}
+\item{stage}{Vector of patient stages. For \code{type = "tv"} this is the
+raw testicular volume in **ml**, as read off a Prader orchidometer or
+otherwise measured; it need not be one of the 12 Prader bead volumes
+(1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25) — any intermediate value (e.g.
+11 or 16 ml) is interpolated between the surrounding reference
+percentiles. For all other types, \code{stage} is the integer Tanner
+stage (1-5 for \code{"gen"}, \code{"phb"}, \code{"bre"}, \code{"phg"};
+1-2 for \code{"men"}).}
 
 \item{type}{Reference type: one of \code{"gen"}, \code{"phb"},
 \code{"tv"}, \code{"bre"}, \code{"phg"} or \code{"men"}.}

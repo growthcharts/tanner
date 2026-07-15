@@ -20,7 +20,11 @@ plot_stadia(
 \arguments{
 \item{data}{A data frame with columns \code{id}, \code{age}, \code{sex}
 and the pubertal stage variables (\code{gen}, \code{phb}, \code{tv} for
-males; \code{bre}, \code{phg}, \code{men} for females).}
+males; \code{bre}, \code{phg}, \code{men} for females). \code{tv}
+(testicular volume) is the raw reading in **ml** — any value, not just
+the 12 Prader orchidometer bead volumes (1, 2, 3, 4, 5, 6, 8, 10, 12,
+15, 20, 25) — the trajectory is traced along the nearest reference
+curve. The other stage variables are the integer Tanner stage.}
 
 \item{persons}{Vector of person identifiers (values of \code{data$id}) to
 plot.}

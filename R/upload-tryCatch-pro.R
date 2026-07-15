@@ -105,18 +105,12 @@ upload_tryCatch_pro <- function() {
         )
       }
 
-      invalidtv <- !(mydata$tv == 2 |
-        mydata$tv == 3 |
-        mydata$tv == 4 |
-        mydata$tv == 8 |
-        mydata$tv == 12 |
-        mydata$tv == 16 |
-        mydata$tv == 20 |
-        mydata$tv == 25 |
-        is.na(mydata$tv))
+      # tv is the raw testicular volume in ml; any value in the plausible
+      # physiological range is accepted (not just the 12 Prader beads)
+      invalidtv <- !(is.na(mydata$tv) | (mydata$tv > 0 & mydata$tv <= 30))
       if (sum(invalidtv) > 0) {
         stop(paste(
-          "Variable 'tv' contains invalid values. It should have only values 2,3,4,8,12,16,20,25 or NA. Row numbers:",
+          "Variable 'tv' contains invalid values. It should be a testicular volume in ml (0-30) or NA. Row numbers:",
           toString(rownames(mydata)[invalidtv])
         ))
       }

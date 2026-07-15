@@ -43,21 +43,13 @@ plotter <- function() {
       ".",
       strsplit(as.character(GET$phb[1]), ":")[[1]]
     ))
+    # tv is the raw testicular volume in ml (Prader orchidometer or other
+    # measurement); calculateSDS()/plot_stadia() interpolate it directly
     tv <- as.numeric(chartr(
       ",",
       ".",
       strsplit(as.character(GET$tv[1]), ":")[[1]]
     ))
-
-    # recode tv (in ml) as consecutive integers
-    tv[!is.na(tv) & tv == 2] <- 1
-    tv[!is.na(tv) & tv == 3] <- 2
-    tv[!is.na(tv) & tv == 4] <- 3
-    tv[!is.na(tv) & tv == 8] <- 4
-    tv[!is.na(tv) & tv == 12] <- 5
-    tv[!is.na(tv) & tv == 16] <- 6
-    tv[!is.na(tv) & tv == 20] <- 7
-    tv[!is.na(tv) & tv == 25] <- 8
 
     bre <- rep(NA, number)
     phg <- rep(NA, number)

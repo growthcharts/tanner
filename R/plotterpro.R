@@ -25,16 +25,9 @@ plotterpro <- function() {
     dataFileDest <- file.path('/tmp', dataFile)
     load(dataFileDest)
 
+    # tv is the raw testicular volume in ml (Prader orchidometer or other
+    # measurement); calculateSDS()/plot_stadia() interpolate it directly
     pub.data <- mydata
-
-    pub.data[!is.na(pub.data$tv) & pub.data$tv == 2, "tv"] <- 1
-    pub.data[!is.na(pub.data$tv) & pub.data$tv == 3, "tv"] <- 2
-    pub.data[!is.na(pub.data$tv) & pub.data$tv == 4, "tv"] <- 3
-    pub.data[!is.na(pub.data$tv) & pub.data$tv == 8, "tv"] <- 4
-    pub.data[!is.na(pub.data$tv) & pub.data$tv == 12, "tv"] <- 5
-    pub.data[!is.na(pub.data$tv) & pub.data$tv == 16, "tv"] <- 6
-    pub.data[!is.na(pub.data$tv) & pub.data$tv == 20, "tv"] <- 7
-    pub.data[!is.na(pub.data$tv) & pub.data$tv == 25, "tv"] <- 8
 
     patients <- unique(pub.data$id)
 

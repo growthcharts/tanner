@@ -142,7 +142,7 @@ function changeTable(){
 				myTR.appendChild(myTD);
 				
 				myTv[i] = document.createElement('SELECT');
-				myValues=new Array("NA",2,3,4,8,12,16,20,25);
+				myValues=new Array("NA",1,2,3,4,5,6,8,10,12,15,20,25);
 				for(var j=0; j < myValues.length; j++){	
 					myOption = document.createElement('OPTION');
 					myOption.setAttribute('value',myValues[j]);

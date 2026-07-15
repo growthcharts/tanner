@@ -12,7 +12,11 @@
 #'
 #' @param data A data frame with columns \code{id}, \code{age}, \code{sex}
 #'   and the pubertal stage variables (\code{gen}, \code{phb}, \code{tv} for
-#'   males; \code{bre}, \code{phg}, \code{men} for females).
+#'   males; \code{bre}, \code{phg}, \code{men} for females). \code{tv}
+#'   (testicular volume) is the raw reading in **ml** — any value, not just
+#'   the 12 Prader orchidometer bead volumes (1, 2, 3, 4, 5, 6, 8, 10, 12,
+#'   15, 20, 25) — the trajectory is traced along the nearest reference
+#'   curve. The other stage variables are the integer Tanner stage.
 #' @param persons Vector of person identifiers (values of \code{data$id}) to
 #'   plot.
 #' @param plotline Logical vector of length 3 indicating which reference
@@ -229,19 +233,20 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
   if (sex == "M") {
     if (plotlines[3]) {
       col <- colors[3]
-      matlines(xgrid, ref$tv[, 2:9], lwd = 1, lty = 1, col = col)
+      matlines(xgrid, ref$tv[, 2:13], lwd = 1, lty = 1, col = col)
       text(
-        x = c(9, 9, 9, 9, 9),
-        y = c(-0.65, 0.75, 1.5, 2.2, 2.6),
-        labels = c("2ml", "3ml", "4ml", "8ml", "12ml"),
+        x = c(9, 9, 9, 9, 9, 9, 9, 9),
+        y = c(-1.37, -0.29, 0.63, 1.33, 1.66, 1.78, 1.9, 2.19) +
+          c(0.075, 0.075, 0.075, 0.075, 0, 0, 0, 0.075),
+        labels = c("1ml", "2ml", "3ml", "4ml", "5ml", "6ml", "8ml", "10ml"),
         cex = 0.8,
         adj = 0,
         col = col
       )
       text(
-        x = c(20, 20, 20, 19),
-        y = c(-1.1, -0.65, -0.18, 1),
-        labels = c("12ml", "16ml", "20ml", "25ml"),
+        x = c(18, 18, 18, 18, 18),
+        y = c(-2.12, -1.58, -0.86, -0.05, 0.94) + 0.075,
+        labels = c("10ml", "12ml", "15ml", "20ml", "25ml"),
         cex = 0.8,
         adj = 0,
         col = col
@@ -354,7 +359,9 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
 #' curves, on the current plot.
 #'
 #' @param ages Vector of ages at measurement.
-#' @param pubs Data frame with the pubertal stage variables for this person.
+#' @param pubs Data frame with the pubertal stage variables for this person;
+#'   \code{tv} is the raw testicular volume in ml (see
+#'   \code{\link{plot_stadia}}).
 #' @param sex \code{"M"} or \code{"F"}.
 #' @param type Logical vector of length 3 indicating which pubertal stage
 #'   variables to plot.
@@ -399,8 +406,15 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
 
     if (type[3]) {
       col <- colors[3]
-      stages <- unlist(pubs[, "tv"])
       refy <- ref$tv[, -1]
+      # tv is recorded as raw ml; snap to the nearest reference curve
+      # (T1, T2, ..., T25 -> 1, 2, ..., 25 ml) for tracing the trajectory
+      ml_curves <- as.numeric(sub("^T", "", colnames(refy)))
+      stages <- vapply(
+        unlist(pubs[, "tv"]),
+        function(ml) if (is.na(ml)) NA_integer_ else which.min(abs(ml_curves - ml)),
+        integer(1)
+      )
       curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
       lines(curve, lwd = 2, col = col)
       points(
@@ -712,7 +726,14 @@ tnologo <- function(
 #' reference percentiles.
 #'
 #' @param age Vector of patient ages.
-#' @param stage Vector of patient stages.
+#' @param stage Vector of patient stages. For \code{type = "tv"} this is the
+#'   raw testicular volume in **ml**, as read off a Prader orchidometer or
+#'   otherwise measured; it need not be one of the 12 Prader bead volumes
+#'   (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25) — any intermediate value (e.g.
+#'   11 or 16 ml) is interpolated between the surrounding reference
+#'   percentiles. For all other types, \code{stage} is the integer Tanner
+#'   stage (1-5 for \code{"gen"}, \code{"phb"}, \code{"bre"}, \code{"phg"};
+#'   1-2 for \code{"men"}).
 #' @param type Reference type: one of \code{"gen"}, \code{"phb"},
 #'   \code{"tv"}, \code{"bre"}, \code{"phg"} or \code{"men"}.
 #' @param ref Reference data, as produced by \code{\link{pub.ref}}.
@@ -722,10 +743,9 @@ tnologo <- function(
 calculateSDS <- function(age, stage, type, ref = pubertyplot::pub.ref) {
   # calculates the SDS
   # age - vector of patient ages
-  # stage - vector of patient stages
+  # stage - vector of patient stages (tv: raw ml, not a bead index)
   # type of reference: "gen","phb","tv","bre","phg" or "men"
 
-  sds <- vector("numeric", length(age))
   r <- ref[[type]]
   m <- ncol(r)
   q <- matrix(1, nrow = length(age), ncol = m + 1)
@@ -733,6 +753,15 @@ calculateSDS <- function(age, stage, type, ref = pubertyplot::pub.ref) {
   for (j in 2:m) {
     q[, j] <- approx(x = r[, 1], y = r[, j], xout = age)$y
   }
+
+  if (type == "tv") {
+    # tv columns are labeled by their ml threshold (T2, T3, ..., T25);
+    # bracket the raw ml reading between the two surrounding thresholds,
+    # so intermediate values (e.g. 11 or 16 ml) interpolate correctly
+    breaks <- c(0, as.numeric(sub("^T", "", colnames(r)[-1])), Inf)
+    stage <- findInterval(stage, breaks)
+  }
+
   low <- q[matrix(c(1:length(age), stage), ncol = 2, byrow = FALSE)]
   high <- q[matrix(c(1:length(age), stage + 1), ncol = 2, byrow = FALSE)]
   z <- qnorm(1 - (low + high) / 2)

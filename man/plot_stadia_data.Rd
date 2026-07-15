@@ -9,7 +9,9 @@ plot_stadia_data(ages, pubs, sex, type, colors, ref)
 \arguments{
 \item{ages}{Vector of ages at measurement.}
 
-\item{pubs}{Data frame with the pubertal stage variables for this person.}
+\item{pubs}{Data frame with the pubertal stage variables for this person;
+\code{tv} is the raw testicular volume in ml (see
+\code{\link{plot_stadia}}).}
 
 \item{sex}{\code{"M"} or \code{"F"}.}
 
