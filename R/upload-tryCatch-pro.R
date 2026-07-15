@@ -11,7 +11,7 @@
 #' @export
 #' @importFrom stats runif
 #' @importFrom utils read.csv read.table
-#' @importFrom foreign read.spss
+#' @importFrom haven read_sav
 upload_tryCatch_pro <- function() {
   setContentType("text/html")
   printSuccess <- function() {
@@ -21,12 +21,7 @@ upload_tryCatch_pro <- function() {
     file.copy(FILES$datafile$tmp_name, destination, overwrite = TRUE)
 
     if (length(grep(".sav", filename)) > 0) {
-      mydata <- read.spss(
-        destination,
-        reencode = "utf8",
-        use.value.labels = FALSE,
-        to.data.frame = TRUE
-      )
+      mydata <- as.data.frame(read_sav(destination))
     } else if (length(grep(".csv", filename)) > 0) {
       mydata <- read.csv(destination)
     } else {

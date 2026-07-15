@@ -81,3 +81,6 @@
   (`plot_stadia`) to avoid the misleading appearance of S3 methods.
 * Replaced `T`/`F` with `TRUE`/`FALSE` in default arguments and call sites.
 * Applied the AIR formatter across the R source.
+* Replaced `foreign::read.spss()` with `haven::read_sav()` for reading
+  uploaded `.sav` files in `upload_tryCatch_pro()`, moving `haven` from
+  `Depends` to `Imports`.
