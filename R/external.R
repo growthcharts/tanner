@@ -471,6 +471,22 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
 #' @return A list with components \code{x}, \code{y}, \code{stage} and
 #'   \code{patient} (a logical flag indicating whether a point is an
 #'   observed patient measurement or an interpolated reference point).
+#' @examples
+#' # reference ages and genital stage percentile curves for boys
+#' refx <- seq(8, 21, 0.25)
+#' refy <- pubertyplot::pub.ref.lines$gen[, -1]
+#'
+#' # a boy observed at G1 at age 10, still G1 at age 11, then G3 at age 13
+#' patx <- c(10, 11, 13)
+#' pats <- c(1, 1, 3)
+#'
+#' curve <- findXY(refx = refx, refy = refy, patx = patx, pats = pats)
+#' curve
+#'
+#' # curve$patient flags the observed measurements; the other points
+#' # interpolate along the reference curve between them
+#' plot(curve$x, curve$y, type = "l")
+#' points(curve$x[curve$patient], curve$y[curve$patient], pch = 16)
 #' @export
 #' @importFrom stats approx
 findXY <- function(refx, refy, patx, pats) {

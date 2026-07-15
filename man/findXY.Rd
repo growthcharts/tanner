@@ -25,3 +25,20 @@ Computes the x/y coordinates needed to plot a patient's pubertal stage
 trajectory along the reference curves, including the interpolated
 segments between measurement ages within the same stage.
 }
+\examples{
+# reference ages and genital stage percentile curves for boys
+refx <- seq(8, 21, 0.25)
+refy <- pubertyplot::pub.ref.lines$gen[, -1]
+
+# a boy observed at G1 at age 10, still G1 at age 11, then G3 at age 13
+patx <- c(10, 11, 13)
+pats <- c(1, 1, 3)
+
+curve <- findXY(refx = refx, refy = refy, patx = patx, pats = pats)
+curve
+
+# curve$patient flags the observed measurements; the other points
+# interpolate along the reference curve between them
+plot(curve$x, curve$y, type = "l")
+points(curve$x[curve$patient], curve$y[curve$patient], pch = 16)
+}
