@@ -102,8 +102,10 @@ plotter <- function() {
   )
   dev.off()
 
+  # rendered at 3x pixel density (same physical size, sharper on modern/
+  # retina displays); the <img> in index.html is fixed at 700x500 CSS px
   file <- paste(plotdumpdir, "/.", name, ".", randomnum, ".png", sep = "")
-  png(filename = file, width = 700, height = 500)
+  png(filename = file, width = 2100, height = 1500, res = 216)
   plot_stadia(
     data = pub.data,
     persons = 1,
