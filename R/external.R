@@ -75,7 +75,7 @@ plot_stadia <- function(
           toString(pnr),
           opt = c(TRUE, TRUE, FALSE, FALSE, FALSE),
           title = title,
-          padid = TRUE
+          padid = padid
         )
         plot_stadia_lines(plotline, colors, sex, ref)
         plot_stadia_general(opt = c(FALSE, FALSE, TRUE, TRUE, TRUE))
