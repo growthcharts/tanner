@@ -127,7 +127,8 @@ plot_stadia_general <- function(
       ylab = "SDS",
       lab = c(10, 12, 5),
       las = 1,
-      cex = 1,
+      cex = 1.5,
+      cex.lab = 1.2,
       tck = -0.01,
       axes = FALSE
     )
@@ -186,7 +187,8 @@ plot_stadia_general <- function(
         "5% early",
         "1% early"
       ),
-      adj = 1
+      adj = 1,
+      cex = 1.2
     )
 
     abline(0, 0, lty = 2)
@@ -202,8 +204,8 @@ plot_stadia_general <- function(
   }
   if (opt[4]) {
     box()
-    axis(1)
-    axis(2, las = 1)
+    axis(1, cex.lab = 1.2, cex.axis = 1.2)
+    axis(2, las = 1, cex.lab = 1.2, cex.axis = 1.2)
     axis(3, labels = FALSE)
     axis(4, las = 1, labels = FALSE)
   }
@@ -238,11 +240,18 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
       col <- colors[3]
       matlines(xgrid, ref$tv[, 2:13], lwd = 1, lty = 1, col = col)
       text(
-        x = c(9, 9, 9, 9, 9, 9, 9, 9),
-        y = c(-1.37, -0.29, 0.63, 1.33, 1.66, 1.78, 1.9, 2.19) +
-          c(0.075, 0.075, 0.075, 0.075, 0, 0, 0, 0.075),
-        labels = c("1ml", "2ml", "3ml", "4ml", "5ml", "6ml", "8ml", "10ml"),
-        cex = 0.8,
+        x = c(9, 9, 9, 9),
+        y = c(-1.37, -0.29, 0.63, 1.33) + 0.075,
+        labels = c("1ml", "2ml", "3ml", "4ml"),
+        cex = 1.2,
+        adj = 0,
+        col = col
+      )
+      text(
+        x = c(9, 9.75, 10.5, 11.25),
+        y = c(1.66, 1.6, 1.54, 1.48) + 0.075,
+        labels = c("5ml", "6ml", "8ml", "10ml"),
+        cex = 1.2,
         adj = 0,
         col = col
       )
@@ -250,11 +259,11 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
         x = c(18, 18, 18, 18, 18),
         y = c(-2.12, -1.58, -0.86, -0.05, 0.94) + 0.075,
         labels = c("10ml", "12ml", "15ml", "20ml", "25ml"),
-        cex = 0.8,
+        cex = 1.2,
         adj = 0,
         col = col
       )
-      text(21, 1, labels = "Testis", col = col, adj = 1)
+      text(21, 1, labels = "Testis", col = col, adj = 1, cex = 1.2)
     }
 
     if (plotlines[1]) {
@@ -264,7 +273,7 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
         x = c(8, 8, 8),
         y = c(-0.3, 1.3, 2.35),
         labels = c("G1", "G2", "G3"),
-        cex = 0.8,
+        cex = 1.2,
         adj = 0,
         col = c(col, col, col)
       )
@@ -272,11 +281,11 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
         x = c(15.5, 20, 20, 20),
         y = c(-3, -2.7, -1.6, 0.25),
         labels = c("G1", "G3", "G4", "G5"),
-        cex = 0.8,
+        cex = 1.2,
         adj = 0,
         col = col
       )
-      text(21, 1.5, labels = "Genital", col = col, adj = 1)
+      text(21, 1.5, labels = "Genital", col = col, adj = 1, cex = 1.2)
     }
 
     if (plotlines[2]) {
@@ -286,7 +295,7 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
         x = c(8, 8, 9.6, 11.1),
         y = c(0.2, 2.1, 3, 3),
         labels = c("P1", "P2", "P3", "P5"),
-        cex = 0.8,
+        cex = 1.2,
         adj = 0,
         col = col
       )
@@ -294,11 +303,11 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
         x = c(16.5, 18.8, 20),
         y = c(-3, -3, -2.24),
         labels = c("P1", "P3", "P4"),
-        cex = 0.8,
+        cex = 1.2,
         adj = 0,
         col = col
       )
-      text(21, 1.25, labels = "Pubic hair", col = col, adj = 1)
+      text(21, 1.25, labels = "Pubic hair", col = col, adj = 1, cex = 1.2)
     }
   }
 
@@ -310,7 +319,7 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
         x = c(8, 8, 8),
         y = c(-0.2, 2.0, 3),
         labels = c("B1", "B2", "B3"),
-        cex = 0.8,
+        cex = 1.2,
         adj = 0,
         col = col
       )
@@ -318,11 +327,11 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
         x = c(20, 20, 20),
         y = c(-2.7, -1.5, 0.2),
         labels = c("B3", "B4", "B5"),
-        cex = 0.8,
+        cex = 1.2,
         adj = 0,
         col = col
       )
-      text(21, 1.5, labels = "Breast", col = col, adj = 1)
+      text(21, 1.5, labels = "Breast", col = col, adj = 1, cex = 1.2)
     }
 
     if (plotlines[2]) {
@@ -332,7 +341,7 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
         x = c(8, 8, 8.6, 9.5, 10.1),
         y = c(0.2, 2.45, 3, 3, 3),
         labels = c("P1", "P2", "P3", "P4", "P5"),
-        cex = 0.8,
+        cex = 1.2,
         adj = 0,
         col = col
       )
@@ -340,17 +349,17 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
         x = c(15.3, 16.5, 18.5, 20, 20),
         y = c(-3, -3, -3, -2.1, -0.2),
         labels = c("P1", "P2", "P3", "P4", "P5"),
-        cex = 0.8,
+        cex = 1.2,
         adj = 0,
         col = col
       )
-      text(21, 1.25, labels = "Pubic hair", col = col, adj = 1)
+      text(21, 1.25, labels = "Pubic hair", col = col, adj = 1, cex = 1.2)
     }
 
     if (plotlines[3]) {
       col <- colors[3]
       matlines(x = xgrid, y = ref$men[, 2:3], lwd = 1, lty = 1, col = col)
-      text(21, 1, labels = "Menarche", col = col, adj = 1)
+      text(21, 1, labels = "Menarche", col = col, adj = 1, cex = 1.2)
     }
   }
 }
@@ -384,12 +393,13 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       stages <- unlist(pubs[, "gen"])
       refy <- ref$gen[, -1]
       curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
-      lines(curve, lwd = 2, col = col)
+      lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
         y = curve$y[curve$patient],
         pch = 16,
-        col = col
+        col = col,
+        cex = 1.5
       )
     }
 
@@ -398,12 +408,13 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       stages <- unlist(pubs[, "phb"])
       refy <- ref$phb[, -1]
       curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
-      lines(curve, lwd = 2, col = col)
+      lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
         y = curve$y[curve$patient],
         pch = 16,
-        col = col
+        col = col,
+        cex = 1.5
       )
     }
 
@@ -419,12 +430,13 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
         integer(1)
       )
       curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
-      lines(curve, lwd = 2, col = col)
+      lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
         y = curve$y[curve$patient],
         pch = 16,
-        col = col
+        col = col,
+        cex = 1.5
       )
     }
   }
@@ -435,12 +447,13 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       stages <- unlist(pubs[, "bre"])
       refy <- ref$bre[, -1]
       curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
-      lines(curve, lwd = 2, col = col)
+      lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
         y = curve$y[curve$patient],
         pch = 16,
-        col = col
+        col = col,
+        cex = 1.5
       )
     }
 
@@ -449,12 +462,13 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       stages <- unlist(pubs[, "phg"])
       refy <- ref$phg[, -1]
       curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
-      lines(curve, lwd = 2, col = col)
+      lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
         y = curve$y[curve$patient],
         pch = 16,
-        col = col
+        col = col,
+        cex = 1.5
       )
     }
 
@@ -463,12 +477,13 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       stages <- unlist(pubs[, "men"])
       refy <- ref$men[, -1]
       curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
-      lines(curve, lwd = 2, col = col)
+      lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
         y = curve$y[curve$patient],
         pch = 16,
-        col = col
+        col = col,
+        cex = 1.5
       )
     }
   }
