@@ -9,7 +9,7 @@ plot_stadia(
   persons = unique(data$id),
   plotline = c(TRUE, FALSE, FALSE),
   type = c(TRUE, FALSE, FALSE),
-  colors = c("blue", "green", "red"),
+  colors = c("#0060A0", "#00A000", "#A00000"),
   overlay = FALSE,
   ovsex = "M",
   ref = tanner::pub.ref.lines,

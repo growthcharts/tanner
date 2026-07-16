@@ -40,7 +40,7 @@ plot_stadia <- function(
   persons = unique(data$id),
   plotline = c(TRUE, FALSE, FALSE),
   type = c(TRUE, FALSE, FALSE),
-  colors = c("blue", "green", "red"),
+  colors = c("#0060A0", "#00A000", "#A00000"),
   overlay = FALSE,
   ovsex = "M",
   ref = tanner::pub.ref.lines,
@@ -134,41 +134,44 @@ plot_stadia_general <- function(
     title(main = title, cex = 0.8)
   }
   if (opt[2]) {
+    # band colors sampled from "growth diagram breast.pdf" (TNO stage line
+    # diagram template): pale blue tints for early maturation, pale red
+    # tints for late maturation, darkest at the 1% tail
     polygon(
       x = c(rep(par("usr")[1], 2), rep(par("usr")[2], 2)),
       y = c(qnorm(0.05), qnorm(0.025), qnorm(0.025), qnorm(0.05)),
-      col = rgb(1, 0.8, 0.8),
+      col = "#FFEFEF",
       border = FALSE
     )
     polygon(
       x = c(rep(par("usr")[1], 2), rep(par("usr")[2], 2)),
       y = c(qnorm(0.025), qnorm(0.005), qnorm(0.005), qnorm(0.025)),
-      col = rgb(1, 0.6, 0.6),
+      col = "#FFCFCF",
       border = FALSE
     )
     polygon(
       x = c(rep(par("usr")[1], 2), rep(par("usr")[2], 2)),
       y = c(qnorm(0.005), rep(par("usr")[3], 2), qnorm(0.005)),
-      col = rgb(1, .4, 0.4),
+      col = "#FFAFAF",
       border = FALSE
     )
 
     polygon(
       x = c(rep(par("usr")[1], 2), rep(par("usr")[2], 2)),
       y = c(qnorm(0.95), qnorm(0.975), qnorm(0.975), qnorm(0.95)),
-      col = rgb(0.8, 0.8, 1),
+      col = "#EFEFFF",
       border = FALSE
     )
     polygon(
       x = c(rep(par("usr")[1], 2), rep(par("usr")[2], 2)),
       y = c(qnorm(0.975), qnorm(0.995), qnorm(0.995), qnorm(0.975)),
-      col = rgb(0.6, 0.6, 1),
+      col = "#DFDFFF",
       border = FALSE
     )
     polygon(
       x = c(rep(par("usr")[1], 2), rep(par("usr")[2], 2)),
       y = c(qnorm(0.995), rep(par("usr")[4], 2), qnorm(0.995)),
-      col = rgb(0.4, 0.4, 1),
+      col = "#CFCFFF",
       border = FALSE
     )
 
@@ -194,7 +197,7 @@ plot_stadia_general <- function(
       at = c(20.5, -3.2),
       size = 0.8,
       aspect = (7 / 14) * (11.7 / 8.3),
-      bcol = rgb(1, 0.4, 0.4)
+      bcol = "#FFAFAF"
     )
   }
   if (opt[4]) {
