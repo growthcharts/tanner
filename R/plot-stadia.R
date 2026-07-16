@@ -196,9 +196,10 @@ plot_stadia_general <- function(
 
   if (opt[3]) {
     tnologo(
-      at = c(20.5, -3.2),
-      size = 0.8,
+      at = c(19.8, -3.06),
+      size = 1.2,
       aspect = (7 / 14) * (11.7 / 8.3),
+      col = "white",
       bcol = "#FFAFAF"
     )
   }
