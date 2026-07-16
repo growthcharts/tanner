@@ -4,4 +4,5 @@
 ^LICENSE\.md$
 ^.claude$
 ^README\.qmd$
+^_quarto\.yml$
 ^man/figures$
