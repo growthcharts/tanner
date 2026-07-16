@@ -29,6 +29,7 @@ h1 {
 	line-height: 47px;
     font-size: 14px;
     background: url(logo.jpg) no-repeat 10px 10px;
+    background-size: 55px 46px;
 }
 #goPlaceholder{
 	height: 50px;
