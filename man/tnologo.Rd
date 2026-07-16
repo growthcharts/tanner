@@ -23,6 +23,7 @@ Invisibly returns \code{NULL}; the function draws on the current
   graphics device.
 }
 \description{
-Plots the TNO logo using the current coordinate system. Used by
+Plots the current TNO logo (upright "TN" wordmark plus a ring-shaped "O")
+using the current coordinate system. Used by
 \code{\link{plot_stadia_general}} to brand the puberty stadia plots.
 }
