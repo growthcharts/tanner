@@ -4,3 +4,7 @@
 .DS_store
 .project
 .settings/
+README.html
+README.knit.md
+/.quarto/
+**/*.quarto_ipynb
