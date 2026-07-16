@@ -1,3 +1,29 @@
+# tanner 1.6.0
+
+## Visual style matched to original TNO reference diagrams
+
+* Percentile-band colors, default plot colors, symbol/line/font sizes, and
+  the single-patient webapp's PNG resolution now match the package's own
+  historical reference diagrams (`genital.pdf`, `boy.pdf`, and the breast
+  stage-line-diagram template), sourced by sampling exact pixel colors and
+  by recovering the original plotting script (`figures.r`) that generated
+  them.
+* Fixed `plot_stadia()` silently ignoring its own `padid` argument: the
+  function always appended the patient id to the title regardless of what
+  was passed, so `padid = FALSE` (already used by `plotter()`) never
+  actually worked.
+* Replaced `foreign::read.spss()` with `haven::read_sav()` in
+  `upload_tryCatch_pro()`; `haven` moved from `Depends` to `Imports`.
+
+## Documentation
+
+* Converted `README.Rmd` to `README.qmd` (Quarto), for better editor
+  support and to avoid a pandoc version mismatch on this system. Replaced
+  the synthetic example data in the first README figure with a real
+  patient's genital-stage trajectory, recovered from the original demo
+  dataset (`pubertal demo data.txt`) used to produce `genital.pdf`/
+  `boy.pdf`, and noted the data source in the figure title.
+
 # tanner 1.5.0
 
 ## Package renamed

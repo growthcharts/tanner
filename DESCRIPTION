@@ -1,8 +1,8 @@
 Package: tanner
 Type: Package
 Title: Puberty Stage Line Diagrams and SDS for Tanner Pubertal Stages
-Version: 1.5.0
-Date: 2026-07-15
+Version: 1.6.0
+Date: 2026-07-16
 Author: Stef van Buuren, Jeroen Ooms
 Maintainer: Stef van Buuren <stef.vanbuuren@tno.nl>
 Description: Plots Tanner pubertal stage measurements (genital, pubic hair,
