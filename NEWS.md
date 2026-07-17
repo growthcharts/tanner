@@ -2,14 +2,78 @@
 
 ## Bug fixes
 
+* `calculate_sds(..., type = "tv")` no longer has a discontinuity at
+  Prader bead boundaries: a raw ml reading is now mapped onto a
+  continuous bead-index scale before interpolating, so both the low and
+  high percentiles in the mid-P formula move together and the SDS
+  varies smoothly with ml instead of jumping right at each bead
+  threshold (e.g. 11.99ml vs 12.00ml).
+
 * `calculate_sds(..., type = "tv")` now correctly returns `NA` for an `NA`
   age or stage, instead of a finite but wrong value. The continuous
-  bead-index interpolation added in this release used `approx()`'s default
+  bead-index interpolation above used `approx()`'s default
   `na.rm = TRUE`, which silently drops `NA` (x, y) pairs from the
   interpolation table before interpolating -- so an `NA` age (which makes
   every real bead percentile `NA`) left only the two artificial boundary
   values (`P(TV>=0)=1`, `P(TV>=Inf)=0`) in the table, and interpolated
   between just those two instead of propagating the `NA`.
+
+* `interpolate_trajectory()`'s returned `stage` component is now the same
+  length as `x`/`y`/`patient`. It was previously built from the
+  cumulative length of the output-so-far across all segments instead of
+  the current segment's own length, making it longer than the other
+  three components whenever a patient had more than one stage segment.
+
+## Documentation
+
+* Documented that `calculate_sds()`'s return value is always the same
+  length as `age`, and that `stage` must be the same length as `age`
+  (not recycled) -- a length-1 `stage`, or any other length mismatch, is
+  unsupported and can silently truncate, warn, produce `NA`s, or error
+  depending on `type`.
+
+* Added `vignettes/tanner.qmd`, covering a fuller `plot_stadia()`
+  walkthrough across its `type`/`plotline`/`colors`/`overlay` arguments,
+  how raw `tv` (ml) readings are handled differently by
+  `calculate_sds()` (continuous interpolation) versus `plot_stadia()`
+  (snap to the nearest Prader bead curve), and the mid-P value SDS
+  methodology of van Buuren & Ooms (2009) -- including why it is a
+  discrete/ordinal method distinct from LMS/BCCG continuous-measurement
+  SDS (e.g. `centile::y2z()`).
+
+* Added a "Package structure" section to the README distinguishing the
+  supported general-purpose library API (`plot_stadia*`,
+  `interpolate_trajectory`, `find_stage_segments`, `calculate_sds`,
+  `tnologo`) from the rApache webapp request handlers (`plotter`,
+  `plotterpro`, `upload_tryCatch_pro`) kept only for the existing
+  deployment. `plotter()`, `plotterpro()` and `upload_tryCatch_pro()` are
+  now also grouped under a `@family webapp-internals` roxygen tag, so
+  they cross-reference each other in `?tanner` and on the pkgdown site.
+
+* Added a pkgdown site (`_pkgdown.yml`), with a reference index split
+  into "Plotting & analysis", "Reference data", and "Webapp internals"
+  sections, and `URL`/`BugReports` fields in `DESCRIPTION`.
+
+* Added full citations for van Buuren S (2014), "Growth charts of human
+  development," *Statistical Methods in Medical Research*, 23(4),
+  346-368, in `nl1997`'s source documentation.
+
+## Testing
+
+* Added `testthat` unit tests for `calculate_sds()`, `interpolate_trajectory()`,
+  `find_stage_segments()`, and smoke tests for the `plot_stadia*`
+  drawing functions (which draw to a graphics device and return
+  invisible `NULL`, so are tested by asserting they run without error).
+  Extracted the `tv` ml-to-nearest-bead snapping logic out of
+  `plot_stadia_data()` into an internal `snap_tv_to_nearest_bead()`
+  helper so it can be unit tested directly.
+
+## Continuous integration
+
+* Added `.github/workflows/R-CMD-check.yaml` (a standard R CMD check
+  matrix across macOS/Windows/Ubuntu) and `.github/workflows/pkgdown.yaml`
+  (builds and deploys the pkgdown site to GitHub Pages on push to
+  `master`).
 
 ## Package loading
 
