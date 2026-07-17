@@ -60,7 +60,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="continuous-integration-1-8-0">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-8-0"></a></h3>
-<ul><li>Added <code>.github/workflows/R-CMD-check.yaml</code> (a standard R CMD check matrix across macOS/Windows/Ubuntu) and <code>.github/workflows/pkgdown.yaml</code> (builds and deploys the pkgdown site to GitHub Pages on push to <code>master</code>).</li>
+<ul><li><p>Added <code>.github/workflows/R-CMD-check.yaml</code> (a standard R CMD check matrix across macOS/Ubuntu) and <code>.github/workflows/pkgdown.yaml</code> (builds and deploys the pkgdown site to GitHub Pages on push to <code>master</code>). <code>windows-latest</code> is intentionally excluded from the check matrix: the <code>quarto::html</code> vignette engine hits an unresolved upstream Windows-only bug during <code>R CMD build</code> (the Quarto subprocess can’t see the temporary library <code>R CMD build</code> just installed the package into; r-lib/rcmdcheck#236). The rApache webapp handlers never ran on Windows either, so this isn’t a real coverage gap.</p></li>
+<li><p><code>_pkgdown.yml</code> now sets <code>template: bootstrap: 5</code> (Quarto-rendered articles require it; the default Bootstrap 3 made the pkgdown site build fail before it ever reached the deploy step) and <code>llm-docs: false</code> (pkgdown’s <code>llms.txt</code> generation, not needed here and fragile against the runner’s pandoc version).</p></li>
 </ul></div>
 <div class="section level3">
 <h3 id="package-loading-1-8-0">Package loading<a class="anchor" aria-label="anchor" href="#package-loading-1-8-0"></a></h3>
