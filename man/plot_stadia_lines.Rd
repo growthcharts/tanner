@@ -15,7 +15,7 @@ pubertal stage variables.}
 
 \item{sex}{\code{"M"} or \code{"F"}.}
 
-\item{ref}{Reference data, as produced by \code{\link{pub.ref.lines}}.}
+\item{ref}{Reference data, as produced by \code{\link{nl1997_lines}}.}
 }
 \value{
 Invisibly returns \code{NULL}; the function draws on the current

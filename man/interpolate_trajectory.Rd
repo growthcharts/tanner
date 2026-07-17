@@ -28,7 +28,7 @@ segments between measurement ages within the same stage.
 \examples{
 # reference ages and genital stage percentile curves for boys
 refx <- seq(8, 21, 0.25)
-refy <- tanner::pub.ref.lines$gen[, -1]
+refy <- tanner::nl1997_lines$gen[, -1]
 
 # a boy observed at G1 at age 10, still G1 at age 11, then G3 at age 13
 patx <- c(10, 11, 13)

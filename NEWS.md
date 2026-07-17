@@ -11,6 +11,12 @@
   There are no backwards-compatible aliases for the old names; update any
   code calling them directly.
 
+* Renamed the two bundled reference datasets, following the
+  `<population><year>` naming convention used by the `nlreferences` and
+  `clopus` packages:
+  - `pub.ref` -> `nl1997`
+  - `pub.ref.lines` -> `nl1997_lines`
+
 # tanner 1.6.0
 
 ## Visual style matched to original TNO reference diagrams

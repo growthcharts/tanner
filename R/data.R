@@ -17,12 +17,12 @@
 #'   (\code{tv}) fitting errors present in the original S-Plus-fitted
 #'   \code{pub.ref.1997.txt}; the genital-stage columns match Table 5 of
 #'   van Buuren (2014), \emph{Statistical Methods in Medical Research}.
-"pub.ref"
+"nl1997"
 
 #' Dutch 1997 pubertal stage reference lines
 #'
 #' Reference curves, expressed as standard deviation scores (SDS) by age,
-#' derived from \code{\link{pub.ref}}. Used by \code{\link{plot_stadia}} to
+#' derived from \code{\link{nl1997}}. Used by \code{\link{plot_stadia}} to
 #' draw the percentile lines on a puberty stadia plot.
 #'
 #' @format A list with six components, one per pubertal stage variable:
@@ -30,6 +30,6 @@
 #'   \code{men}. Each component is a matrix whose first column is
 #'   \code{age} and whose remaining columns hold the SDS curve for each
 #'   stage.
-#' @source Derived from \code{\link{pub.ref}}; see
+#' @source Derived from \code{\link{nl1997}}; see
 #'   \code{data-raw/R/create_references.R}.
-"pub.ref.lines"
+"nl1997_lines"

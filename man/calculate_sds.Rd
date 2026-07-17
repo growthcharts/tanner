@@ -4,7 +4,7 @@
 \alias{calculate_sds}
 \title{Calculate the standard deviation score (SDS) of a pubertal stage}
 \usage{
-calculate_sds(age, stage, type, ref = tanner::pub.ref)
+calculate_sds(age, stage, type, ref = tanner::nl1997)
 }
 \arguments{
 \item{age}{Vector of patient ages.}
@@ -21,7 +21,7 @@ stage (1-5 for \code{"gen"}, \code{"phb"}, \code{"bre"}, \code{"phg"};
 \item{type}{Reference type: one of \code{"gen"}, \code{"phb"},
 \code{"tv"}, \code{"bre"}, \code{"phg"} or \code{"men"}.}
 
-\item{ref}{Reference data, as produced by \code{\link{pub.ref}}.}
+\item{ref}{Reference data, as produced by \code{\link{nl1997}}.}
 }
 \value{
 A numeric vector of SDS values, one per element of \code{age}.

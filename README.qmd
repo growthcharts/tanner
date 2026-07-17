@@ -161,7 +161,7 @@ trajectory.
 
 `calculate_sds(age, stage, type)` converts an age + observed pubertal stage
 into a standard deviation score, by interpolating the Dutch 1997 reference
-percentiles (`pub.ref`). `type` is one of `"gen"`, `"phb"`, `"tv"`, `"bre"`,
+percentiles (`nl1997`). `type` is one of `"gen"`, `"phb"`, `"tv"`, `"bre"`,
 `"phg"` or `"men"`.
 
 ```{r}

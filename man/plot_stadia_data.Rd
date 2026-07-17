@@ -21,7 +21,7 @@ variables to plot.}
 \item{colors}{Character vector of length 3 with the colors for the three
 pubertal stage variables.}
 
-\item{ref}{Reference data, as produced by \code{\link{pub.ref.lines}}.}
+\item{ref}{Reference data, as produced by \code{\link{nl1997_lines}}.}
 }
 \value{
 Invisibly returns \code{NULL}; the function draws on the current

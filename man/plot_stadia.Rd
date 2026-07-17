@@ -12,7 +12,7 @@ plot_stadia(
   colors = c("#0060A0", "#00A000", "#A00000"),
   overlay = FALSE,
   ovsex = "M",
-  ref = tanner::pub.ref.lines,
+  ref = tanner::nl1997_lines,
   title = "Tanner pubertal stages - Patient ",
   padid = TRUE
 )
@@ -44,7 +44,7 @@ three pubertal stage variables.}
 lines when \code{overlay = TRUE}.}
 
 \item{ref}{Reference data used to draw the reference lines, as produced
-by \code{\link{pub.ref.lines}}.}
+by \code{\link{nl1997_lines}}.}
 
 \item{title}{Plot title.}
 

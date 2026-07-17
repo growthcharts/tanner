@@ -11,7 +11,7 @@ pubdatafile <- file.path("data-raw/data/pub.ref.1997r.txt")
 # read the pubertal references based on Dutch 1997 study (Fredriks et al, 2000)
 z <- read.table(pubdatafile, header = T, sep = '\t')
 z[, 2:ncol(z)] <- z[, 2:ncol(z)] / 10000
-pub.ref <- list(
+nl1997 <- list(
   gen = z[, c("gen.age", "gen.G2", "gen.G3", "gen.G4", "gen.G5")],
   phb = z[, c("gen.age", "phb.P2", "phb.P3", "phb.P4", "phb.P5")],
   tv = z[, c(
@@ -32,9 +32,9 @@ pub.ref <- list(
   phg = z[, c("gen.age", "phg.P2", "phg.P3", "phg.P4", "phg.P5")],
   men = z[, c("gen.age", "men.yes")]
 )
-dimnames(pub.ref$gen)[[2]] <- c("age", "G2", "G3", "G4", "G5")
-dimnames(pub.ref$phb)[[2]] <- c("age", "P2", "P3", "P4", "P5")
-dimnames(pub.ref$tv)[[2]] <- c(
+dimnames(nl1997$gen)[[2]] <- c("age", "G2", "G3", "G4", "G5")
+dimnames(nl1997$phb)[[2]] <- c("age", "P2", "P3", "P4", "P5")
+dimnames(nl1997$tv)[[2]] <- c(
   "age",
   "T2",
   "T3",
@@ -48,39 +48,39 @@ dimnames(pub.ref$tv)[[2]] <- c(
   "T20",
   "T25"
 )
-dimnames(pub.ref$bre)[[2]] <- c("age", "B2", "B3", "B4", "B5")
-dimnames(pub.ref$phg)[[2]] <- c("age", "P2", "P3", "P4", "P5")
-dimnames(pub.ref$men)[[2]] <- c("age", "M2")
+dimnames(nl1997$bre)[[2]] <- c("age", "B2", "B3", "B4", "B5")
+dimnames(nl1997$phg)[[2]] <- c("age", "P2", "P3", "P4", "P5")
+dimnames(nl1997$men)[[2]] <- c("age", "M2")
 
 # calculate the stadia lines from the reference
-pts <- expand.grid(pub.ref$gen[, "age"], 1:5)
-gen <- calculateSDS(pts[, 1], pts[, 2], type = "gen", ref = pub.ref)
-pts <- expand.grid(pub.ref$phb[, "age"], 1:5)
-phb <- calculateSDS(pts[, 1], pts[, 2], type = "phb", ref = pub.ref)
-pts <- expand.grid(pub.ref$tv[, "age"], 1:12)
-tv <- calculateSDS(pts[, 1], pts[, 2], type = "tv", ref = pub.ref)
-pts <- expand.grid(pub.ref$bre[, "age"], 1:5)
-bre <- calculateSDS(pts[, 1], pts[, 2], type = "bre", ref = pub.ref)
-pts <- expand.grid(pub.ref$phg[, "age"], 1:5)
-phg <- calculateSDS(pts[, 1], pts[, 2], type = "phg", ref = pub.ref)
-pts <- expand.grid(pub.ref$men[, "age"], 1:2)
-men <- calculateSDS(pts[, 1], pts[, 2], type = "men", ref = pub.ref)
-pub.ref.lines <- list(
+pts <- expand.grid(nl1997$gen[, "age"], 1:5)
+gen <- calculate_sds(pts[, 1], pts[, 2], type = "gen", ref = nl1997)
+pts <- expand.grid(nl1997$phb[, "age"], 1:5)
+phb <- calculate_sds(pts[, 1], pts[, 2], type = "phb", ref = nl1997)
+pts <- expand.grid(nl1997$tv[, "age"], 1:12)
+tv <- calculate_sds(pts[, 1], pts[, 2], type = "tv", ref = nl1997)
+pts <- expand.grid(nl1997$bre[, "age"], 1:5)
+bre <- calculate_sds(pts[, 1], pts[, 2], type = "bre", ref = nl1997)
+pts <- expand.grid(nl1997$phg[, "age"], 1:5)
+phg <- calculate_sds(pts[, 1], pts[, 2], type = "phg", ref = nl1997)
+pts <- expand.grid(nl1997$men[, "age"], 1:2)
+men <- calculate_sds(pts[, 1], pts[, 2], type = "men", ref = nl1997)
+nl1997_lines <- list(
   gen = matrix(
-    c(pub.ref$gen[, "age"], gen),
-    nrow = nrow(pub.ref$gen),
+    c(nl1997$gen[, "age"], gen),
+    nrow = nrow(nl1997$gen),
     ncol = 6,
     dimnames = list(NULL, c("age", "G1", "G2", "G3", "G4", "G5"))
   ),
   phb = matrix(
-    c(pub.ref$phb[, "age"], phb),
-    nrow = nrow(pub.ref$phb),
+    c(nl1997$phb[, "age"], phb),
+    nrow = nrow(nl1997$phb),
     ncol = 6,
     dimnames = list(NULL, c("age", "P1", "P2", "P3", "P4", "P5"))
   ),
   tv = matrix(
-    c(pub.ref$tv[, "age"], tv),
-    nrow = nrow(pub.ref$tv),
+    c(nl1997$tv[, "age"], tv),
+    nrow = nrow(nl1997$tv),
     ncol = 13,
     dimnames = list(
       NULL,
@@ -102,24 +102,24 @@ pub.ref.lines <- list(
     )
   ),
   bre = matrix(
-    c(pub.ref$bre[, "age"], bre),
-    nrow = nrow(pub.ref$bre),
+    c(nl1997$bre[, "age"], bre),
+    nrow = nrow(nl1997$bre),
     ncol = 6,
     dimnames = list(NULL, c("age", "B1", "B2", "B3", "B4", "B5"))
   ),
   phg = matrix(
-    c(pub.ref$phg[, "age"], phg),
-    nrow = nrow(pub.ref$phg),
+    c(nl1997$phg[, "age"], phg),
+    nrow = nrow(nl1997$phg),
     ncol = 6,
     dimnames = list(NULL, c("age", "P1", "P2", "P3", "P4", "P5"))
   ),
   men = matrix(
-    c(pub.ref$men[, "age"], men),
-    nrow = nrow(pub.ref$men),
+    c(nl1997$men[, "age"], men),
+    nrow = nrow(nl1997$men),
     ncol = 3,
     dimnames = list(NULL, c("age", "M1", "M2"))
   )
 )
 
-usethis::use_data(pub.ref, overwrite = TRUE)
-usethis::use_data(pub.ref.lines, overwrite = TRUE)
+usethis::use_data(nl1997, overwrite = TRUE)
+usethis::use_data(nl1997_lines, overwrite = TRUE)

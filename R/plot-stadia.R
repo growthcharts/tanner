@@ -29,7 +29,7 @@
 #' @param ovsex Sex (\code{"M"} or \code{"F"}) used to select the reference
 #'   lines when \code{overlay = TRUE}.
 #' @param ref Reference data used to draw the reference lines, as produced
-#'   by \code{\link{pub.ref.lines}}.
+#'   by \code{\link{nl1997_lines}}.
 #' @param title Plot title.
 #' @param padid If \code{TRUE}, append the person identifier to the title.
 #' @return Invisibly returns \code{NULL}; the function draws on the current
@@ -43,7 +43,7 @@ plot_stadia <- function(
   colors = c("#0060A0", "#00A000", "#A00000"),
   overlay = FALSE,
   ovsex = "M",
-  ref = tanner::pub.ref.lines,
+  ref = tanner::nl1997_lines,
   title = "Tanner pubertal stages - Patient ",
   padid = TRUE
 ) {
@@ -223,7 +223,7 @@ plot_stadia_general <- function(
 #' @param colors Character vector of length 3 with the colors for the three
 #'   pubertal stage variables.
 #' @param sex \code{"M"} or \code{"F"}.
-#' @param ref Reference data, as produced by \code{\link{pub.ref.lines}}.
+#' @param ref Reference data, as produced by \code{\link{nl1997_lines}}.
 #' @return Invisibly returns \code{NULL}; the function draws on the current
 #'   graphics device.
 #' @export
@@ -376,7 +376,7 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
 #'   variables to plot.
 #' @param colors Character vector of length 3 with the colors for the three
 #'   pubertal stage variables.
-#' @param ref Reference data, as produced by \code{\link{pub.ref.lines}}.
+#' @param ref Reference data, as produced by \code{\link{nl1997_lines}}.
 #' @return Invisibly returns \code{NULL}; the function draws on the current
 #'   graphics device.
 #' @export
