@@ -90,10 +90,11 @@
   an older S-Plus fit that the original 2008 fitting script's own validation
   had already flagged as containing errors in the `tv` (testicular volume)
   curves — some `tv` percentiles were missing entirely at younger ages. The
-  refit's genital-stage percentiles match Table 5 of van Buuren (2014,
-  *Statistical Methods in Medical Research*) exactly. `pub.ref` and
-  `pub.ref.lines` were rebuilt from the corrected data via
-  `data-raw/R/create_references.R`.
+  refit's genital-stage percentiles match Table 5 of van Buuren S (2014),
+  "Growth charts of human development," *Statistical Methods in Medical
+  Research*, 23(4), 346-368, <https://doi.org/10.1177/0962280212473300>,
+  exactly. `pub.ref` and `pub.ref.lines` were rebuilt from the corrected
+  data via `data-raw/R/create_references.R`.
 
 * `pub.ref$tv` / `pub.ref.lines$tv` now carry the full 12-point testicular
   volume scale (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25 ml), up from 7

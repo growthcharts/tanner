@@ -16,7 +16,9 @@
 #'   from \code{data-raw/data/pub.ref.1997r.txt}, correcting testis-volume
 #'   (\code{tv}) fitting errors present in the original S-Plus-fitted
 #'   \code{pub.ref.1997.txt}; the genital-stage columns match Table 5 of
-#'   van Buuren (2014), \emph{Statistical Methods in Medical Research}.
+#'   van Buuren S (2014). Growth charts of human development.
+#'   \emph{Statistical Methods in Medical Research}, 23(4), 346-368.
+#'   \doi{10.1177/0962280212473300}
 "nl1997"
 
 #' Dutch 1997 pubertal stage reference lines
