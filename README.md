@@ -2,6 +2,11 @@
 
 # tanner
 
+<!-- badges: start -->
+
+[![R-CMD-check](https://github.com/growthcharts/tanner/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/growthcharts/tanner/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
 Tools to plot Tanner pubertal stage measurements against the Dutch 1997
 references and express them as standard deviation scores (SDS).
 
