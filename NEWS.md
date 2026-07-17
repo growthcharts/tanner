@@ -1,5 +1,16 @@
 # tanner 1.7.0
 
+## Bug fixes
+
+* `calculate_sds(..., type = "tv")` now correctly returns `NA` for an `NA`
+  age or stage, instead of a finite but wrong value. The continuous
+  bead-index interpolation added in this release used `approx()`'s default
+  `na.rm = TRUE`, which silently drops `NA` (x, y) pairs from the
+  interpolation table before interpolating -- so an `NA` age (which makes
+  every real bead percentile `NA`) left only the two artificial boundary
+  values (`P(TV>=0)=1`, `P(TV>=Inf)=0`) in the table, and interpolated
+  between just those two instead of propagating the `NA`.
+
 ## Package loading
 
 * `library(tanner)` no longer creates a `plotdumpdir` directory (or writes

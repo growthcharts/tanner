@@ -53,6 +53,19 @@ test_that("calculate_sds() returns NA for ages outside the reference range", {
   expect_true(is.na(calculate_sds(25, 3, "gen")))
 })
 
+test_that("calculate_sds() propagates NA age/stage for tv instead of a bogus finite value", {
+  # regression test: approx()'s default na.rm = TRUE silently drops NA (x,y)
+  # pairs before interpolating, so an NA age (which makes every bead
+  # column NA except the two artificial boundary values P(TV>=0)=1 and
+  # P(TV>=Inf)=0) used to interpolate between just those two boundaries
+  # and return a finite, wrong SDS instead of NA
+  expect_true(is.na(calculate_sds(NA, 12, "tv")))
+  expect_true(is.na(calculate_sds(13, NA, "tv")))
+
+  result <- calculate_sds(c(13, NA, 13), c(10, 11, 12), "tv")
+  expect_equal(result, c(0.316398572939818, NA, 0.658993410691381), tolerance = 1e-8)
+})
+
 test_that("calculate_sds() is vectorized over age/stage", {
   ages <- c(10, 12, 14)
   stages <- c(1, 3, 4)

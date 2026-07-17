@@ -79,8 +79,17 @@ calculate_sds <- function(age, stage, type, ref = tanner::nl1997) {
     idxbreaks <- c(0, beadidx, max(beadidx) + 1)
     mlbreaks <- c(0, beadml, Inf)
     idx <- approx(x = mlbreaks, y = idxbreaks, xout = stage)$y
-    low <- sapply(seq_along(age), function(i) approx(idxbreaks, q[i, ], xout = idx[i])$y)
-    high <- sapply(seq_along(age), function(i) approx(idxbreaks, q[i, ], xout = idx[i] + 1)$y)
+    # na.rm = FALSE: an NA age makes q[i, ] all-NA except for the two
+    # artificial boundary columns (P(TV>=0)=1, P(TV>=Inf)=0); approx()'s
+    # default na.rm = TRUE would silently drop the NA points and
+    # interpolate between just those two boundaries, returning a finite
+    # (wrong) value instead of propagating the NA
+    low <- sapply(seq_along(age), function(i) {
+      approx(idxbreaks, q[i, ], xout = idx[i], na.rm = FALSE)$y
+    })
+    high <- sapply(seq_along(age), function(i) {
+      approx(idxbreaks, q[i, ], xout = idx[i] + 1, na.rm = FALSE)$y
+    })
   } else {
     # mid-P value (van Buuren & Ooms 2009, eq. 4/6): the mean of the
     # continuous latent variable underlying stage c, uniform on
