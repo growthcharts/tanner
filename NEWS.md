@@ -2,12 +2,23 @@
 
 ## Package loading
 
-* `library(tanner)` no longer creates `/tmp/plotfiles` (or writes to disk at
-  all) as a side effect of loading the package. `plotdumpdir` is still set
-  to `/tmp/plotfiles` on load, but the directory itself is now created
-  lazily, on the first actual write inside `plotter()`/`plotterpro()`. No
-  change for the rApache deployment other than one fewer directory-create
-  call at load time; `plotdumpdir` remains exported and mutable.
+* `library(tanner)` no longer creates a `plotdumpdir` directory (or writes
+  to disk at all) as a side effect of loading the package. The directory
+  is now created lazily, on the first actual write inside
+  `plotter()`/`plotterpro()`/`upload_tryCatch_pro()`; `plotdumpdir` remains
+  exported and mutable.
+
+* `plotdumpdir` now defaults to a `"plotfiles"` subdirectory of
+  `tempdir()` instead of the hardcoded `/tmp/plotfiles`, and
+  `upload_tryCatch_pro()`'s uploaded-file and `.RData` handoff files move
+  there too (previously hardcoded to `/tmp` independently of
+  `plotdumpdir`). This is a behavior change for the rApache deployment:
+  `tempdir()` must resolve to a writable location that stays stable across
+  the upload and plot requests for a given user session (true for a
+  single long-running R process, which is how rApache normally hosts an
+  R interpreter per worker). Unix-only `/tmp` was also a portability
+  problem for `R CMD check`/CI on Windows and macOS runners, even though
+  the webapp handlers themselves only ever ran on Linux.
 
 ## Breaking changes
 

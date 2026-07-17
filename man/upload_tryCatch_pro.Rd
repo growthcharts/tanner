@@ -12,10 +12,10 @@ Invisibly saves an \code{.RData} file and prints a JSON status
 }
 \description{
 Validates an uploaded data file (referenced in the rApache \code{FILES}
-request), saves it as an \code{.RData} file in \code{/tmp}, and prints a
-JSON summary of the data per person. This function is intended to be
-called from the rApache web frontend shipped in \code{inst/webapps}, not
-interactively from R.
+request), saves it as an \code{.RData} file in \code{\link{plotdumpdir}},
+and prints a JSON summary of the data per person. This function is
+intended to be called from the rApache web frontend shipped in
+\code{inst/webapps}, not interactively from R.
 }
 \seealso{
 Other webapp-internals: 

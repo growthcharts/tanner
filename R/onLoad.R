@@ -1,14 +1,15 @@
 #' Directory where generated plot and data files are written
 #'
-#' Set on package load to \code{/tmp/plotfiles}. Used by the rApache
-#' handlers \code{\link{plotter}} and \code{\link{plotterpro}} as the
-#' destination directory for generated PDF, PNG, CSV and TXT files. The
-#' directory itself is only created lazily, on the first actual write
-#' inside \code{plotter()}/\code{plotterpro()} -- not merely by loading the
-#' package -- so calling \code{library(tanner)} to use unrelated functions
-#' like \code{\link{calculate_sds}} has no disk side effects. Reassign this
-#' before calling \code{plotter()}/\code{plotterpro()} to change where they
-#' write.
+#' Set on package load to a \code{"plotfiles"} subdirectory of
+#' \code{\link{tempdir}()}. Used by the rApache handlers \code{\link{plotter}}
+#' and \code{\link{plotterpro}} as the destination directory for generated
+#' PDF, PNG, CSV and TXT files, and by \code{\link{upload_tryCatch_pro}} as
+#' the destination for uploaded data files and the \code{.RData} file it
+#' hands off to \code{plotterpro}. The directory itself is only created
+#' lazily, on the first actual write inside these handlers -- not merely by
+#' loading the package -- so calling \code{library(tanner)} to use unrelated
+#' functions like \code{\link{calculate_sds}} has no disk side effects.
+#' Reassign this before calling the handlers to change where they read/write.
 #'
 #' @export
 #The default
@@ -21,5 +22,5 @@ utils::globalVariables(c("GET", "POST", "FILES", "setContentType", "pub.data"))
 
 #Override during load?
 .onLoad <- function(...) {
-  plotdumpdir <<- "/tmp/plotfiles"
+  plotdumpdir <<- file.path(tempdir(), "plotfiles")
 }

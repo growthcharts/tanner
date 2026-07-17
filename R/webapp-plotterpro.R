@@ -2,11 +2,13 @@
 
 #' rApache handler for the professional puberty plot webapp
 #'
-#' Reads a saved data file referenced in the rApache \code{POST} request,
-#' calculates SDS values for the pubertal stages, and writes the results
-#' and a puberty plot to CSV, TXT and PDF files in \code{plotdumpdir}. This
-#' function is intended to be called from the rApache web frontend shipped
-#' in \code{inst/webapps}, not interactively from R.
+#' Reads a saved data file (written by \code{\link{upload_tryCatch_pro}})
+#' from \code{\link{plotdumpdir}}, as referenced in the rApache \code{POST}
+#' request, calculates SDS values for the pubertal stages, and writes the
+#' results and a puberty plot to CSV, TXT and PDF files, also in
+#' \code{plotdumpdir}. This function is intended to be called from the
+#' rApache web frontend shipped in \code{inst/webapps}, not interactively
+#' from R.
 #'
 #' @return Invisibly writes output files and prints a JSON status string
 #'   to the response.
@@ -20,7 +22,7 @@ plotterpro <- function() {
     name <- "proplot"
     #name        <- as.character(POST$name);
 
-    dataFileDest <- file.path('/tmp', dataFile)
+    dataFileDest <- file.path(plotdumpdir, dataFile)
     load(dataFileDest)
 
     # tv is the raw testicular volume in ml (Prader orchidometer or other

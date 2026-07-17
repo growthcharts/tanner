@@ -11,11 +11,13 @@ Invisibly writes output files and prints a JSON status string
   to the response.
 }
 \description{
-Reads a saved data file referenced in the rApache \code{POST} request,
-calculates SDS values for the pubertal stages, and writes the results
-and a puberty plot to CSV, TXT and PDF files in \code{plotdumpdir}. This
-function is intended to be called from the rApache web frontend shipped
-in \code{inst/webapps}, not interactively from R.
+Reads a saved data file (written by \code{\link{upload_tryCatch_pro}})
+from \code{\link{plotdumpdir}}, as referenced in the rApache \code{POST}
+request, calculates SDS values for the pubertal stages, and writes the
+results and a puberty plot to CSV, TXT and PDF files, also in
+\code{plotdumpdir}. This function is intended to be called from the
+rApache web frontend shipped in \code{inst/webapps}, not interactively
+from R.
 }
 \seealso{
 Other webapp-internals: 

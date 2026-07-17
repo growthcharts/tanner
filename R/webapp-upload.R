@@ -1,10 +1,10 @@
 #' rApache handler for uploading puberty data files
 #'
 #' Validates an uploaded data file (referenced in the rApache \code{FILES}
-#' request), saves it as an \code{.RData} file in \code{/tmp}, and prints a
-#' JSON summary of the data per person. This function is intended to be
-#' called from the rApache web frontend shipped in \code{inst/webapps}, not
-#' interactively from R.
+#' request), saves it as an \code{.RData} file in \code{\link{plotdumpdir}},
+#' and prints a JSON summary of the data per person. This function is
+#' intended to be called from the rApache web frontend shipped in
+#' \code{inst/webapps}, not interactively from R.
 #'
 #' @return Invisibly saves an \code{.RData} file and prints a JSON status
 #'   string to the response.
@@ -15,7 +15,8 @@ upload_tryCatch_pro <- function() {
   printSuccess <- function() {
     filename <- FILES$datafile$name
 
-    destination <- file.path('/tmp', FILES$datafile$name)
+    dir.create(plotdumpdir, showWarnings = FALSE, recursive = TRUE)
+    destination <- file.path(plotdumpdir, FILES$datafile$name)
     file.copy(FILES$datafile$tmp_name, destination, overwrite = TRUE)
 
     if (length(grep(".sav", filename)) > 0) {
@@ -207,7 +208,7 @@ upload_tryCatch_pro <- function() {
     # data seems OK... saving...
 
     dataFileName <- paste(round(runif(1, 1, 99999)), ".RData", sep = "")
-    dataFileDest <- file.path('/tmp', dataFileName)
+    dataFileDest <- file.path(plotdumpdir, dataFileName)
     save(mydata, file = dataFileDest)
 
     #start reporting data summary
