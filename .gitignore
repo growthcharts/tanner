@@ -11,3 +11,4 @@ README.knit.md
 /docs/
 /doc/
 /Meta/
+vignettes/*.html

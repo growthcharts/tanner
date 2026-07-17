@@ -22,19 +22,28 @@
 #' bead categories, treating each raw ml reading as belonging to the
 #' bead-category interval it falls into (see below).
 #'
-#' @param age Vector of patient ages.
-#' @param stage Vector of patient stages. For \code{type = "tv"} this is the
-#'   raw testicular volume in **ml**, as read off a Prader orchidometer or
-#'   otherwise measured; it need not be one of the 12 Prader bead volumes
-#'   (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25) — any intermediate value (e.g.
-#'   11 or 16 ml) is bracketed between the surrounding reference
-#'   percentiles. For all other types, \code{stage} is the integer Tanner
-#'   stage (1-5 for \code{"gen"}, \code{"phb"}, \code{"bre"}, \code{"phg"};
-#'   1-2 for \code{"men"}).
+#' @param age Vector of patient ages. The length of \code{age} determines the
+#'   length of the return value (see \code{Value} below).
+#' @param stage Vector of patient stages, the \strong{same length as}
+#'   \code{age} (one stage per age; not recycled). For \code{type = "tv"}
+#'   this is the raw testicular volume in **ml**, as read off a Prader
+#'   orchidometer or otherwise measured; it need not be one of the 12
+#'   Prader bead volumes (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25) — any
+#'   intermediate value (e.g. 11 or 16 ml) is bracketed between the
+#'   surrounding reference percentiles. For all other types, \code{stage}
+#'   is the integer Tanner stage (1-5 for \code{"gen"}, \code{"phb"},
+#'   \code{"bre"}, \code{"phg"}; 1-2 for \code{"men"}). A \code{stage}
+#'   shorter or longer than \code{age} is \strong{not} supported: it is
+#'   silently truncated or padded rather than recycled (e.g. a length-1
+#'   \code{stage} does \emph{not} apply to every element of \code{age}) and
+#'   can also produce \code{NA}s, a warning, or a "subscript out of
+#'   bounds" error depending on \code{type} -- do not rely on any of these
+#'   behaviors, always pass \code{stage} the same length as \code{age}.
 #' @param type Reference type: one of \code{"gen"}, \code{"phb"},
 #'   \code{"tv"}, \code{"bre"}, \code{"phg"} or \code{"men"}.
 #' @param ref Reference data, as produced by \code{\link{nl1997}}.
-#' @return A numeric vector of SDS values, one per element of \code{age}.
+#' @return A numeric vector of SDS values, the same length as \code{age}
+#'   (one value per element of \code{age}).
 #' @references van Buuren S, Ooms JCL (2009). Stage line diagram: An
 #'   age-conditional reference diagram for tracking development.
 #'   \emph{Statistics in Medicine}, 28(11), 1569-1579.
