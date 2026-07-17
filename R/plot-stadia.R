@@ -381,7 +381,7 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
 #'   where \code{ml} is \code{NA}.
 #' @keywords internal
 snap_tv_to_nearest_bead <- function(ml, refy_colnames) {
-  ml_curves <- as.numeric(sub("^T", "", refy_colnames))
+  ml_curves <- tv_ml_thresholds(refy_colnames)
   vapply(
     ml,
     function(x) if (is.na(x)) NA_integer_ else which.min(abs(ml_curves - x)),

@@ -3,6 +3,25 @@
 # Stef van Buuren, TNO Quality of Life
 # (c) 2008 TNO
 
+#' Parse Prader bead ml thresholds from tv reference column names
+#'
+#' Internal helper shared by \code{\link{calculate_sds}} and
+#' \code{\link{snap_tv_to_nearest_bead}}: both need the raw ml threshold
+#' each \code{"T"}-prefixed tv reference column represents (e.g.
+#' \code{"T12"} -> \code{12}), though what they do with those thresholds
+#' afterward differs (bracket-and-interpolate vs. snap-to-nearest).
+#'
+#' @param colnames Character vector of \code{"T"}-prefixed column names
+#'   (e.g. \code{"T1"}, \code{"T2"}, ..., \code{"T25"}), as found in
+#'   \code{ref$tv} (see \code{\link{nl1997}}/\code{\link{nl1997_lines}}),
+#'   with any leading \code{"age"} column already excluded.
+#' @return Numeric vector the same length as \code{colnames}: the ml
+#'   threshold each column represents.
+#' @keywords internal
+tv_ml_thresholds <- function(colnames) {
+  as.numeric(sub("^T", "", colnames))
+}
+
 #' Calculate the standard deviation score (SDS) of a pubertal stage
 #'
 #' Calculates the SDS for a pubertal stage measurement, given the patient's
@@ -83,7 +102,7 @@ calculate_sds <- function(age, stage, type, ref = tanner::nl1997) {
     # SDS varies smoothly with ml instead of jumping at every bead
     # threshold (which happened when only "low" was made continuous while
     # "high" stayed pinned to a fixed bead).
-    beadml <- as.numeric(sub("^T", "", colnames(r)[-1]))
+    beadml <- tv_ml_thresholds(colnames(r)[-1])
     beadidx <- seq_along(beadml)
     idxbreaks <- c(0, beadidx, max(beadidx) + 1)
     mlbreaks <- c(0, beadml, Inf)
