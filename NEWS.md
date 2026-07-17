@@ -1,4 +1,4 @@
-# tanner 1.7.0
+# tanner 1.8.0
 
 ## Bug fixes
 
@@ -67,6 +67,15 @@
   Extracted the `tv` ml-to-nearest-bead snapping logic out of
   `plot_stadia_data()` into an internal `snap_tv_to_nearest_bead()`
   helper so it can be unit tested directly.
+
+## Internal refactoring
+
+* `calculate_sds()` and `snap_tv_to_nearest_bead()` each independently
+  parsed the ml threshold from `"T"`-prefixed tv reference column names
+  (e.g. `"T12"` -> `12`); extracted the shared parsing step into an
+  internal `tv_ml_thresholds()` helper. Pure refactor, no behavior
+  change -- the bracket-and-interpolate vs. snap-to-nearest logic that
+  follows at each call site is untouched.
 
 ## Continuous integration
 
