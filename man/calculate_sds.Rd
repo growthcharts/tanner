@@ -31,6 +31,20 @@ Calculates the SDS for a pubertal stage measurement, given the patient's
 age and observed stage, by interpolating between the surrounding
 reference percentiles.
 }
+\details{
+Implements the mid-P value method of van Buuren & Ooms (2009), equation
+(6): treating the observed stage \code{c} as a coarsened version of a
+continuous latent variable, uniformly distributed within the stage's
+probability interval \code{[P(Y<c|X), P(Y<c+1|X))}. The mid-P value
+\code{pi_c = P(Y<c|X) + P(Y=c|X)/2} is the mean of that latent variable,
+and \code{Z = qnorm(1 - pi_c) = qnorm(1 - (P(Y>=c|X) + P(Y>=c+1|X))/2)}
+converts it to a Z-score/SDS. This is why the SDS averages the
+surrounding-stage percentiles rather than looking up a single stage's
+percentile directly: the averaging is the mid-P value itself, not an ad
+hoc smoothing step. The same formula applies to \code{tv}'s 12 Prader
+bead categories, treating each raw ml reading as belonging to the
+bead-category interval it falls into (see below).
+}
 \examples{
 # a single boy, genital stage 3 at age 12
 calculate_sds(age = 12, stage = 3, type = "gen")
@@ -40,4 +54,10 @@ calculate_sds(age = c(10, 12, 14), stage = c(1, 3, 4), type = "gen")
 
 # testicular volume in ml, interpolated between Prader beads
 calculate_sds(age = 13, stage = 11, type = "tv")
+}
+\references{
+van Buuren S, Ooms JCL (2009). Stage line diagram: An
+  age-conditional reference diagram for tracking development.
+  \emph{Statistics in Medicine}, 28(11), 1569-1579.
+  \doi{10.1002/sim.3567}
 }
