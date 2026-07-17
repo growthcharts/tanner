@@ -80,9 +80,20 @@
 ## Continuous integration
 
 * Added `.github/workflows/R-CMD-check.yaml` (a standard R CMD check
-  matrix across macOS/Windows/Ubuntu) and `.github/workflows/pkgdown.yaml`
+  matrix across macOS/Ubuntu) and `.github/workflows/pkgdown.yaml`
   (builds and deploys the pkgdown site to GitHub Pages on push to
-  `master`).
+  `master`). `windows-latest` is intentionally excluded from the check
+  matrix: the `quarto::html` vignette engine hits an unresolved
+  upstream Windows-only bug during `R CMD build` (the Quarto subprocess
+  can't see the temporary library `R CMD build` just installed the
+  package into; r-lib/rcmdcheck#236). The rApache webapp handlers never
+  ran on Windows either, so this isn't a real coverage gap.
+
+* `_pkgdown.yml` now sets `template: bootstrap: 5` (Quarto-rendered
+  articles require it; the default Bootstrap 3 made the pkgdown site
+  build fail before it ever reached the deploy step) and `llm-docs:
+  false` (pkgdown's `llms.txt` generation, not needed here and fragile
+  against the runner's pandoc version).
 
 ## Package loading
 
