@@ -34,7 +34,6 @@
 #' plot(curve$x, curve$y, type = "l")
 #' points(curve$x[curve$patient], curve$y[curve$patient], pch = 16)
 #' @export
-#' @importFrom stats approx
 findXY <- function(refx, refy, patx, pats) {
   # calculates the coordinates and symbols of the data line to be plotted
   # refx - vector of reference ages

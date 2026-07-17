@@ -22,8 +22,16 @@
 #'   \code{"tv"}, \code{"bre"}, \code{"phg"} or \code{"men"}.
 #' @param ref Reference data, as produced by \code{\link{pub.ref}}.
 #' @return A numeric vector of SDS values, one per element of \code{age}.
+#' @examples
+#' # a single boy, genital stage 3 at age 12
+#' calculateSDS(age = 12, stage = 3, type = "gen")
+#'
+#' # a boy's genital-stage trajectory over three visits
+#' calculateSDS(age = c(10, 12, 14), stage = c(1, 3, 4), type = "gen")
+#'
+#' # testicular volume in ml, interpolated between Prader beads
+#' calculateSDS(age = 13, stage = 11, type = "tv")
 #' @export
-#' @importFrom stats approx qnorm
 calculateSDS <- function(age, stage, type, ref = tanner::pub.ref) {
   # calculates the SDS
   # age - vector of patient ages

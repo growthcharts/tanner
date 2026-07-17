@@ -9,9 +9,6 @@
 #' @return Invisibly saves an \code{.RData} file and prints a JSON status
 #'   string to the response.
 #' @export
-#' @importFrom stats runif
-#' @importFrom utils read.csv read.table
-#' @importFrom haven read_sav
 upload_tryCatch_pro <- function() {
   setContentType("text/html")
   printSuccess <- function() {

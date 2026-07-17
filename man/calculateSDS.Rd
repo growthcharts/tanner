@@ -31,3 +31,13 @@ Calculates the SDS for a pubertal stage measurement, given the patient's
 age and observed stage, by interpolating between the surrounding
 reference percentiles.
 }
+\examples{
+# a single boy, genital stage 3 at age 12
+calculateSDS(age = 12, stage = 3, type = "gen")
+
+# a boy's genital-stage trajectory over three visits
+calculateSDS(age = c(10, 12, 14), stage = c(1, 3, 4), type = "gen")
+
+# testicular volume in ml, interpolated between Prader beads
+calculateSDS(age = 13, stage = 11, type = "tv")
+}

@@ -10,9 +10,6 @@
 #' @return Invisibly writes plot files and prints the generated file name
 #'   stem to the response.
 #' @export
-#' @importFrom grDevices pdf png dev.off
-#' @importFrom stats runif
-#' @importFrom utils dump.frames
 plotter <- function() {
   setContentType('text/html')
 

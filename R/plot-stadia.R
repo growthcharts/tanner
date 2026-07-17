@@ -100,9 +100,6 @@ plot_stadia <- function(
 #' @return Invisibly returns \code{NULL}; the function draws on the current
 #'   graphics device.
 #' @export
-#' @importFrom graphics plot title polygon par text abline box axis mtext
-#' @importFrom stats qnorm
-#' @importFrom grDevices rgb
 plot_stadia_general <- function(
   i = " ",
   opt = c(TRUE, TRUE, TRUE, TRUE, TRUE),
@@ -230,7 +227,6 @@ plot_stadia_general <- function(
 #' @return Invisibly returns \code{NULL}; the function draws on the current
 #'   graphics device.
 #' @export
-#' @importFrom graphics matlines text
 plot_stadia_lines <- function(plotlines, colors, sex, ref) {
   # adds the Dutch reference lines for males and females to the plot (Genital, Pubic, Testis, Breast, Pubic, Menarche)
 
@@ -384,7 +380,6 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
 #' @return Invisibly returns \code{NULL}; the function draws on the current
 #'   graphics device.
 #' @export
-#' @importFrom graphics lines points
 plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
   xgrid <- seq(8, 21, 0.25)
 

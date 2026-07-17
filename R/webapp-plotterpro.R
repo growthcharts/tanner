@@ -11,9 +11,6 @@
 #' @return Invisibly writes output files and prints a JSON status string
 #'   to the response.
 #' @export
-#' @importFrom grDevices pdf dev.off
-#' @importFrom stats runif
-#' @importFrom utils write.csv write.table
 plotterpro <- function() {
   setContentType('text/html')
   printSuccess <- function() {

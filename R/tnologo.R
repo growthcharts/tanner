@@ -18,7 +18,6 @@
 #' @return Invisibly returns \code{NULL}; the function draws on the current
 #'   graphics device.
 #' @export
-#' @importFrom graphics polygon
 tnologo <- function(
   col = "darkblue",
   bcol = "white",
