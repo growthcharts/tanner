@@ -37,7 +37,7 @@ plotter <- function() {
     gen <- parse_numeric_field(GET$gen[1])
     phb <- parse_numeric_field(GET$phb[1])
     # tv is the raw testicular volume in ml (Prader orchidometer or other
-    # measurement); calculateSDS()/plot_stadia() interpolate it directly
+    # measurement); calculate_sds()/plot_stadia() interpolate it directly
     tv <- parse_numeric_field(GET$tv[1])
 
     bre <- rep(NA, number)

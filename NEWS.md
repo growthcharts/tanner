@@ -1,3 +1,16 @@
+# tanner 1.7.0
+
+## Breaking changes
+
+* Renamed three exported functions to consistent `snake_case`, matching
+  `plot_stadia()`'s existing naming style:
+  - `calculateSDS()` -> `calculate_sds()`
+  - `findXY()` -> `interpolate_trajectory()`
+  - `findSegments()` -> `find_stage_segments()`
+
+  There are no backwards-compatible aliases for the old names; update any
+  code calling them directly.
+
 # tanner 1.6.0
 
 ## Visual style matched to original TNO reference diagrams

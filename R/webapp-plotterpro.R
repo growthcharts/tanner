@@ -23,7 +23,7 @@ plotterpro <- function() {
     load(dataFileDest)
 
     # tv is the raw testicular volume in ml (Prader orchidometer or other
-    # measurement); calculateSDS()/plot_stadia() interpolate it directly
+    # measurement); calculate_sds()/plot_stadia() interpolate it directly
     pub.data <- mydata
 
     patients <- unique(pub.data$id)
@@ -32,27 +32,27 @@ plotterpro <- function() {
 
     if (sum(mydata$sex == "M") > 0) {
       mydata$SDS_gen <- round(
-        calculateSDS(pub.data$age, pub.data$gen, "gen"),
+        calculate_sds(pub.data$age, pub.data$gen, "gen"),
         2
       )
       mydata$SDS_phb <- round(
-        calculateSDS(pub.data$age, pub.data$phb, "phb"),
+        calculate_sds(pub.data$age, pub.data$phb, "phb"),
         2
       )
-      mydata$SDS_tv <- round(calculateSDS(pub.data$age, pub.data$tv, "tv"), 2)
+      mydata$SDS_tv <- round(calculate_sds(pub.data$age, pub.data$tv, "tv"), 2)
     }
 
     if (sum(mydata$sex == "F") > 0) {
       mydata$SDS_bre <- round(
-        calculateSDS(pub.data$age, pub.data$bre, "bre"),
+        calculate_sds(pub.data$age, pub.data$bre, "bre"),
         2
       )
       mydata$SDS_phg <- round(
-        calculateSDS(pub.data$age, pub.data$phg, "phg"),
+        calculate_sds(pub.data$age, pub.data$phg, "phg"),
         2
       )
       mydata$SDS_men <- round(
-        calculateSDS(pub.data$age, pub.data$men, "men"),
+        calculate_sds(pub.data$age, pub.data$men, "men"),
         2
       )
     }

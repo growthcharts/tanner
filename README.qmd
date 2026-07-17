@@ -159,7 +159,7 @@ trajectory.
 
 ## 1. Calculating SDS in plain R
 
-`calculateSDS(age, stage, type)` converts an age + observed pubertal stage
+`calculate_sds(age, stage, type)` converts an age + observed pubertal stage
 into a standard deviation score, by interpolating the Dutch 1997 reference
 percentiles (`pub.ref`). `type` is one of `"gen"`, `"phb"`, `"tv"`, `"bre"`,
 `"phg"` or `"men"`.
@@ -168,7 +168,7 @@ percentiles (`pub.ref`). `type` is one of `"gen"`, `"phb"`, `"tv"`, `"bre"`,
 library(tanner)
 
 # a single measurement: a 12-year-old boy at genital stage 3
-calculateSDS(age = 12, stage = 3, type = "gen")
+calculate_sds(age = 12, stage = 3, type = "gen")
 ```
 
 ### Girls: bre / phg / men
@@ -182,16 +182,16 @@ names(girls) <- tolower(names(girls))
 girls$age <- as.numeric(gsub(",", ".", girls$age))
 girls <- girls[girls$sex == "F", ]
 
-girls$SDS_bre <- round(calculateSDS(girls$age, girls$bre, "bre"), 2)
-girls$SDS_phg <- round(calculateSDS(girls$age, girls$phg, "phg"), 2)
-girls$SDS_men <- round(calculateSDS(girls$age, girls$men, "men"), 2)
+girls$SDS_bre <- round(calculate_sds(girls$age, girls$bre, "bre"), 2)
+girls$SDS_phg <- round(calculate_sds(girls$age, girls$phg, "phg"), 2)
+girls$SDS_men <- round(calculate_sds(girls$age, girls$men, "men"), 2)
 ```
 
 ### Boys: gen / phb / tv
 
 `gen` and `phb` are coded 1–5 and can be used as-is. `tv` (testicular volume)
 is recorded in **ml**, typically read off a 12-point Prader orchidometer
-(1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20 or 25), but `calculateSDS()` and
+(1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20 or 25), but `calculate_sds()` and
 `plot_stadia()` accept **any** ml value directly — including readings between
 Prader beads (e.g. 11 or 16 ml) — by interpolating between the surrounding
 reference percentiles. No recoding needed:
@@ -202,19 +202,19 @@ names(boys) <- tolower(names(boys))
 boys$age <- as.numeric(gsub(",", ".", boys$age))
 boys <- boys[boys$sex == "M", ]
 
-boys$SDS_gen <- round(calculateSDS(boys$age, boys$gen, "gen"), 2)
-boys$SDS_phb <- round(calculateSDS(boys$age, boys$phb, "phb"), 2)
-boys$SDS_tv <- round(calculateSDS(boys$age, boys$tv, "tv"), 2)
+boys$SDS_gen <- round(calculate_sds(boys$age, boys$gen, "gen"), 2)
+boys$SDS_phb <- round(calculate_sds(boys$age, boys$phb, "phb"), 2)
+boys$SDS_tv <- round(calculate_sds(boys$age, boys$tv, "tv"), 2)
 ```
 
 > Note: an age/stage combination can fall outside the plottable range (the
 > SDS is effectively ±Inf for an extreme outlier, e.g. genital stage 1 at age
-> 19). `calculateSDS()` still returns a value, but [`plot_stadia()`](#3-producing-bulk-diagrams-with-puberty-pro)
+> 19). `calculate_sds()` still returns a value, but [`plot_stadia()`](#3-producing-bulk-diagrams-with-puberty-pro)
 > will silently skip drawing a point for it, since it falls off the chart.
 
 ### All six SDS at once on a mixed data.frame
 
-`calculateSDS()` is vectorized, so a whole data.frame with both sexes can be
+`calculate_sds()` is vectorized, so a whole data.frame with both sexes can be
 processed in one go. Calling it on a stage column that doesn't apply to a row
 (e.g. `gen` for a girl) just returns `NA` for that row, so there's no need to
 split the data by sex first:
@@ -224,12 +224,12 @@ mydata <- read.csv("inst/webapps/pubertypro/demo.csv")
 names(mydata) <- tolower(names(mydata))
 mydata$age <- as.numeric(gsub(",", ".", mydata$age))
 
-mydata$SDS_gen <- round(calculateSDS(mydata$age, mydata$gen, "gen"), 2)
-mydata$SDS_phb <- round(calculateSDS(mydata$age, mydata$phb, "phb"), 2)
-mydata$SDS_tv <- round(calculateSDS(mydata$age, mydata$tv, "tv"), 2)
-mydata$SDS_bre <- round(calculateSDS(mydata$age, mydata$bre, "bre"), 2)
-mydata$SDS_phg <- round(calculateSDS(mydata$age, mydata$phg, "phg"), 2)
-mydata$SDS_men <- round(calculateSDS(mydata$age, mydata$men, "men"), 2)
+mydata$SDS_gen <- round(calculate_sds(mydata$age, mydata$gen, "gen"), 2)
+mydata$SDS_phb <- round(calculate_sds(mydata$age, mydata$phb, "phb"), 2)
+mydata$SDS_tv <- round(calculate_sds(mydata$age, mydata$tv, "tv"), 2)
+mydata$SDS_bre <- round(calculate_sds(mydata$age, mydata$bre, "bre"), 2)
+mydata$SDS_phg <- round(calculate_sds(mydata$age, mydata$phg, "phg"), 2)
+mydata$SDS_men <- round(calculate_sds(mydata$age, mydata$men, "men"), 2)
 ```
 
 This is the same calculation [Puberty Pro](#3-producing-bulk-diagrams-with-puberty-pro)

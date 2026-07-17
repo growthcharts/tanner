@@ -26,7 +26,7 @@ pub.ref
 \description{
 Reference percentiles for pubertal stage variables by age, based on the
 Dutch 1997 growth study (Fredriks et al., 2000). Used by
-\code{\link{calculateSDS}} to convert an observed age/stage combination
+\code{\link{calculate_sds}} to convert an observed age/stage combination
 into a standard deviation score.
 }
 \keyword{datasets}

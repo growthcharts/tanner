@@ -24,15 +24,15 @@
 #' @return A numeric vector of SDS values, one per element of \code{age}.
 #' @examples
 #' # a single boy, genital stage 3 at age 12
-#' calculateSDS(age = 12, stage = 3, type = "gen")
+#' calculate_sds(age = 12, stage = 3, type = "gen")
 #'
 #' # a boy's genital-stage trajectory over three visits
-#' calculateSDS(age = c(10, 12, 14), stage = c(1, 3, 4), type = "gen")
+#' calculate_sds(age = c(10, 12, 14), stage = c(1, 3, 4), type = "gen")
 #'
 #' # testicular volume in ml, interpolated between Prader beads
-#' calculateSDS(age = 13, stage = 11, type = "tv")
+#' calculate_sds(age = 13, stage = 11, type = "tv")
 #' @export
-calculateSDS <- function(age, stage, type, ref = tanner::pub.ref) {
+calculate_sds <- function(age, stage, type, ref = tanner::pub.ref) {
   # calculates the SDS
   # age - vector of patient ages
   # stage - vector of patient stages (tv: raw ml, not a bead index)

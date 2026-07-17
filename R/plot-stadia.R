@@ -388,7 +388,7 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       col <- colors[1]
       stages <- unlist(pubs[, "gen"])
       refy <- ref$gen[, -1]
-      curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
+      curve <- interpolate_trajectory(refx = xgrid, refy = refy, patx = ages, pats = stages)
       lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
@@ -403,7 +403,7 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       col <- colors[2]
       stages <- unlist(pubs[, "phb"])
       refy <- ref$phb[, -1]
-      curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
+      curve <- interpolate_trajectory(refx = xgrid, refy = refy, patx = ages, pats = stages)
       lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
@@ -425,7 +425,7 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
         function(ml) if (is.na(ml)) NA_integer_ else which.min(abs(ml_curves - ml)),
         integer(1)
       )
-      curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
+      curve <- interpolate_trajectory(refx = xgrid, refy = refy, patx = ages, pats = stages)
       lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
@@ -442,7 +442,7 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       col <- colors[1]
       stages <- unlist(pubs[, "bre"])
       refy <- ref$bre[, -1]
-      curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
+      curve <- interpolate_trajectory(refx = xgrid, refy = refy, patx = ages, pats = stages)
       lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
@@ -457,7 +457,7 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       col <- colors[2]
       stages <- unlist(pubs[, "phg"])
       refy <- ref$phg[, -1]
-      curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
+      curve <- interpolate_trajectory(refx = xgrid, refy = refy, patx = ages, pats = stages)
       lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],
@@ -472,7 +472,7 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
       col <- colors[3]
       stages <- unlist(pubs[, "men"])
       refy <- ref$men[, -1]
-      curve <- findXY(refx = xgrid, refy = refy, patx = ages, pats = stages)
+      curve <- interpolate_trajectory(refx = xgrid, refy = refy, patx = ages, pats = stages)
       lines(curve, lwd = 2.5, col = col)
       points(
         x = curve$x[curve$patient],

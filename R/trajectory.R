@@ -26,7 +26,9 @@
 #' patx <- c(10, 11, 13)
 #' pats <- c(1, 1, 3)
 #'
-#' curve <- findXY(refx = refx, refy = refy, patx = patx, pats = pats)
+#' curve <- interpolate_trajectory(
+#'   refx = refx, refy = refy, patx = patx, pats = pats
+#' )
 #' curve
 #'
 #' # curve$patient flags the observed measurements; the other points
@@ -34,7 +36,7 @@
 #' plot(curve$x, curve$y, type = "l")
 #' points(curve$x[curve$patient], curve$y[curve$patient], pch = 16)
 #' @export
-findXY <- function(refx, refy, patx, pats) {
+interpolate_trajectory <- function(refx, refy, patx, pats) {
   # calculates the coordinates and symbols of the data line to be plotted
   # refx - vector of reference ages
   # refy - matrix of reference values for each stage
@@ -50,7 +52,7 @@ findXY <- function(refx, refy, patx, pats) {
   stage <- vector("numeric", 0)
 
   # identify the segments
-  segments <- findSegments(pats)
+  segments <- find_stage_segments(pats)
 
   for (i in 1:nrow(segments)) {
     select <- segments[i, ]
@@ -80,18 +82,19 @@ findXY <- function(refx, refy, patx, pats) {
   return(list(x = xout, y = yout, stage = stage, patient = patient))
 }
 
-#' Find segments of constant value in a vector
+#' Find segments of constant stage in a vector
 #'
 #' Determines the runs (segments) in \code{z} over which the value does not
-#' change, ignoring missing values. Used by \code{\link{findXY}} to split a
-#' patient's stage trajectory into per-stage segments.
+#' change, ignoring missing values. Used by
+#' \code{\link{interpolate_trajectory}} to split a patient's stage
+#' trajectory into per-stage segments.
 #'
 #' @param z A vector, typically of pubertal stages.
 #' @return A logical matrix with one row per segment and one column per
 #'   element of \code{z}, where \code{TRUE} marks membership of that element
 #'   in the segment.
 #' @export
-findSegments <- function(z) {
+find_stage_segments <- function(z) {
   # determines the segments of z in which z does not change
   y <- z[!is.na(z)]
   nsegments <- sum(diff(y) != 0) + 1
