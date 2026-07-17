@@ -57,7 +57,10 @@ pts <- expand.grid(nl1997$gen[, "age"], 1:5)
 gen <- calculate_sds(pts[, 1], pts[, 2], type = "gen", ref = nl1997)
 pts <- expand.grid(nl1997$phb[, "age"], 1:5)
 phb <- calculate_sds(pts[, 1], pts[, 2], type = "phb", ref = nl1997)
-pts <- expand.grid(nl1997$tv[, "age"], 1:12)
+# the 12 real Prader orchidometer bead volumes, in ml -- NOT 1:12, since
+# calculate_sds()'s tv branch takes a raw ml reading, not a bead index
+tv_beads <- c(1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25)
+pts <- expand.grid(nl1997$tv[, "age"], tv_beads)
 tv <- calculate_sds(pts[, 1], pts[, 2], type = "tv", ref = nl1997)
 pts <- expand.grid(nl1997$bre[, "age"], 1:5)
 bre <- calculate_sds(pts[, 1], pts[, 2], type = "bre", ref = nl1997)
