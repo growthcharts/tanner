@@ -76,7 +76,7 @@ interpolate_trajectory <- function(refx, refy, patx, pats) {
       yout <- c(yout, y)
       xout <- c(xout, xo)
       patient <- c(patient, flags)
-      stage <- c(stage, rep(theStage, length(yout)))
+      stage <- c(stage, rep(theStage, length(y)))
     }
   }
   return(list(x = xout, y = yout, stage = stage, patient = patient))
