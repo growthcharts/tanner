@@ -13,6 +13,12 @@ plotdumpdir
 \description{
 Set on package load to \code{/tmp/plotfiles}. Used by the rApache
 handlers \code{\link{plotter}} and \code{\link{plotterpro}} as the
-destination directory for generated PDF, PNG, CSV and TXT files.
+destination directory for generated PDF, PNG, CSV and TXT files. The
+directory itself is only created lazily, on the first actual write
+inside \code{plotter()}/\code{plotterpro()} -- not merely by loading the
+package -- so calling \code{library(tanner)} to use unrelated functions
+like \code{\link{calculate_sds}} has no disk side effects. Reassign this
+before calling \code{plotter()}/\code{plotterpro()} to change where they
+write.
 }
 \keyword{datasets}

@@ -58,6 +58,8 @@ plotterpro <- function() {
       )
     }
 
+    dir.create(plotdumpdir, showWarnings = FALSE, recursive = TRUE)
+
     randomnum <- round(runif(1, 0, 100000))
     file <- paste(plotdumpdir, "/.", name, ".", randomnum, ".csv", sep = "")
     write.csv(mydata, file, quote = FALSE, na = " ", row.names = FALSE, eol = "\r\n")

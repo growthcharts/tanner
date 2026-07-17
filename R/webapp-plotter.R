@@ -63,6 +63,8 @@ plotter <- function() {
 
   options(error = dump.frames)
 
+  dir.create(plotdumpdir, showWarnings = FALSE, recursive = TRUE)
+
   randomnum <- round(runif(1, 0, 100000))
   file <- paste(plotdumpdir, "/.", name, ".", randomnum, ".pdf", sep = "")
   pdf(file = file, paper = "a4r", width = 11.67, height = 8.27)

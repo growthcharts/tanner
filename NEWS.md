@@ -1,5 +1,14 @@
 # tanner 1.7.0
 
+## Package loading
+
+* `library(tanner)` no longer creates `/tmp/plotfiles` (or writes to disk at
+  all) as a side effect of loading the package. `plotdumpdir` is still set
+  to `/tmp/plotfiles` on load, but the directory itself is now created
+  lazily, on the first actual write inside `plotter()`/`plotterpro()`. No
+  change for the rApache deployment other than one fewer directory-create
+  call at load time; `plotdumpdir` remains exported and mutable.
+
 ## Breaking changes
 
 * Renamed three exported functions to consistent `snake_case`, matching
