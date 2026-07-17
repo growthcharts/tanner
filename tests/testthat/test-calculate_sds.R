@@ -16,20 +16,34 @@ test_that("calculate_sds() handles the lowest and highest stage bracket", {
   expect_equal(calculate_sds(15, 5, "gen"), 0.811636919657297, tolerance = 1e-8)
 })
 
-test_that("calculate_sds() brackets tv between Prader beads (step function)", {
-  # tv values are bracketed between the two surrounding bead thresholds
-  # via findInterval(): the SDS is constant across an entire bead
-  # interval and only changes at the next bead threshold -- e.g. 10ml
-  # and 11ml (both in the [10, 12) bracket) give the identical SDS,
-  # which only changes once ml reaches 12
+test_that("calculate_sds() interpolates tv continuously between Prader beads", {
+  # a reading exactly on a bead (10ml, 12ml) reproduces the original
+  # exact-bead SDS; a reading strictly between beads (11ml, between the
+  # 10ml and 12ml beads) gets its own percentile via interpolating on a
+  # continuous bead-index scale (so both the low and high percentiles
+  # move together), landing strictly between the two beads' own SDS
+  # values rather than being bracketed by them wholesale
   expect_equal(calculate_sds(13, 10, "tv"), 0.316398572939818, tolerance = 1e-8)
-  expect_equal(calculate_sds(13, 11, "tv"), 0.316398572939818, tolerance = 1e-8)
+  expect_equal(calculate_sds(13, 11, "tv"), 0.480601147137245, tolerance = 1e-8)
   expect_equal(calculate_sds(13, 12, "tv"), 0.658993410691381, tolerance = 1e-8)
+  expect_true(calculate_sds(13, 11, "tv") > calculate_sds(13, 10, "tv"))
+  expect_true(calculate_sds(13, 11, "tv") < calculate_sds(13, 12, "tv"))
+})
+
+test_that("calculate_sds() for tv has no discontinuity at bead boundaries", {
+  # earlier implementations jumped discontinuously right at each bead
+  # threshold (e.g. 11.99ml vs 12.00ml) because only the low percentile
+  # was made continuous while the high percentile stayed pinned to a
+  # fixed bead; both must move together for the curve to be smooth
+  xs <- seq(8, 15, by = 0.01)
+  z <- calculate_sds(rep(13, length(xs)), xs, "tv")
+  expect_true(all(diff(z) > 0)) # strictly increasing, no jumps or reversals
+  expect_true(max(diff(z)) < 0.01) # no single 0.01ml step causes a big jump
 })
 
 test_that("calculate_sds() brackets tv readings outside the bead range", {
   # below the smallest bead (T2) and above the largest (T25) still return
-  # a finite value, via findInterval()'s open-ended outer breaks (0, Inf)
+  # a finite value, via the ml grid's open-ended outer breakpoints (0, Inf)
   expect_true(is.finite(calculate_sds(10, 1, "tv")))
   expect_true(is.finite(calculate_sds(16, 30, "tv")))
 })

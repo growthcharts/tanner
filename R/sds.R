@@ -9,6 +9,19 @@
 #' age and observed stage, by interpolating between the surrounding
 #' reference percentiles.
 #'
+#' Implements the mid-P value method of van Buuren & Ooms (2009), equation
+#' (6): treating the observed stage \code{c} as a coarsened version of a
+#' continuous latent variable, uniformly distributed within the stage's
+#' probability interval \code{[P(Y<c|X), P(Y<c+1|X))}. The mid-P value
+#' \code{pi_c = P(Y<c|X) + P(Y=c|X)/2} is the mean of that latent variable,
+#' and \code{Z = qnorm(1 - pi_c) = qnorm(1 - (P(Y>=c|X) + P(Y>=c+1|X))/2)}
+#' converts it to a Z-score/SDS. This is why the SDS averages the
+#' surrounding-stage percentiles rather than looking up a single stage's
+#' percentile directly: the averaging is the mid-P value itself, not an ad
+#' hoc smoothing step. The same formula applies to \code{tv}'s 12 Prader
+#' bead categories, treating each raw ml reading as belonging to the
+#' bead-category interval it falls into (see below).
+#'
 #' @param age Vector of patient ages.
 #' @param stage Vector of patient stages. For \code{type = "tv"} this is the
 #'   raw testicular volume in **ml**, as read off a Prader orchidometer or
@@ -22,6 +35,10 @@
 #'   \code{"tv"}, \code{"bre"}, \code{"phg"} or \code{"men"}.
 #' @param ref Reference data, as produced by \code{\link{nl1997}}.
 #' @return A numeric vector of SDS values, one per element of \code{age}.
+#' @references van Buuren S, Ooms JCL (2009). Stage line diagram: An
+#'   age-conditional reference diagram for tracking development.
+#'   \emph{Statistics in Medicine}, 28(11), 1569-1579.
+#'   \doi{10.1002/sim.3567}
 #' @examples
 #' # a single boy, genital stage 3 at age 12
 #' calculate_sds(age = 12, stage = 3, type = "gen")
@@ -47,15 +64,30 @@ calculate_sds <- function(age, stage, type, ref = tanner::nl1997) {
   }
 
   if (type == "tv") {
-    # tv columns are labeled by their ml threshold (T2, T3, ..., T25);
-    # bracket the raw ml reading between the two surrounding thresholds,
-    # so intermediate values (e.g. 11 or 16 ml) interpolate correctly
-    breaks <- c(0, as.numeric(sub("^T", "", colnames(r)[-1])), Inf)
-    stage <- findInterval(stage, breaks)
+    # tv columns are labeled by their ml threshold (T2, T3, ..., T25), which
+    # are NOT 1ml apart, so "stage+1" can't be used directly as it is for
+    # integer Tanner stages. Instead, map the raw ml reading onto a
+    # continuous bead-index scale (bead 1 = T2, bead 2 = T3, ..., bead 11 =
+    # T25) via interpolation, so a reading between two beads gets a
+    # fractional index between them. low/high are then q evaluated at that
+    # index and index+1 -- both continuous in the same variable, so the
+    # SDS varies smoothly with ml instead of jumping at every bead
+    # threshold (which happened when only "low" was made continuous while
+    # "high" stayed pinned to a fixed bead).
+    beadml <- as.numeric(sub("^T", "", colnames(r)[-1]))
+    beadidx <- seq_along(beadml)
+    idxbreaks <- c(0, beadidx, max(beadidx) + 1)
+    mlbreaks <- c(0, beadml, Inf)
+    idx <- approx(x = mlbreaks, y = idxbreaks, xout = stage)$y
+    low <- sapply(seq_along(age), function(i) approx(idxbreaks, q[i, ], xout = idx[i])$y)
+    high <- sapply(seq_along(age), function(i) approx(idxbreaks, q[i, ], xout = idx[i] + 1)$y)
+  } else {
+    # mid-P value (van Buuren & Ooms 2009, eq. 4/6): the mean of the
+    # continuous latent variable underlying stage c, uniform on
+    # [P(Y<c|X), P(Y<c+1|X)); converted to a Z-score via qnorm(1 - mid-P)
+    low <- q[matrix(c(1:length(age), stage), ncol = 2, byrow = FALSE)]
+    high <- q[matrix(c(1:length(age), stage + 1), ncol = 2, byrow = FALSE)]
   }
-
-  low <- q[matrix(c(1:length(age), stage), ncol = 2, byrow = FALSE)]
-  high <- q[matrix(c(1:length(age), stage + 1), ncol = 2, byrow = FALSE)]
   z <- qnorm(1 - (low + high) / 2)
   return(z)
 }
