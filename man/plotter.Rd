@@ -16,3 +16,9 @@ a puberty plot and writes it to PDF and PNG files in \code{plotdumpdir}.
 This function is intended to be called from the rApache web frontend
 shipped in \code{inst/webapps}, not interactively from R.
 }
+\seealso{
+Other webapp-internals: 
+\code{\link{plotterpro}()},
+\code{\link{upload_tryCatch_pro}()}
+}
+\concept{webapp-internals}

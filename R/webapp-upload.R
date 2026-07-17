@@ -8,6 +8,7 @@
 #'
 #' @return Invisibly saves an \code{.RData} file and prints a JSON status
 #'   string to the response.
+#' @family webapp-internals
 #' @export
 upload_tryCatch_pro <- function() {
   setContentType("text/html")

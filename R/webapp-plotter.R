@@ -9,6 +9,7 @@
 #'
 #' @return Invisibly writes plot files and prints the generated file name
 #'   stem to the response.
+#' @family webapp-internals
 #' @export
 plotter <- function() {
   setContentType('text/html')

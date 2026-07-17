@@ -17,3 +17,9 @@ JSON summary of the data per person. This function is intended to be
 called from the rApache web frontend shipped in \code{inst/webapps}, not
 interactively from R.
 }
+\seealso{
+Other webapp-internals: 
+\code{\link{plotter}()},
+\code{\link{plotterpro}()}
+}
+\concept{webapp-internals}

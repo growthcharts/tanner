@@ -10,6 +10,7 @@
 #'
 #' @return Invisibly writes output files and prints a JSON status string
 #'   to the response.
+#' @family webapp-internals
 #' @export
 plotterpro <- function() {
   setContentType('text/html')
