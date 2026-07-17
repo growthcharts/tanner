@@ -25,6 +25,24 @@ This package implements the stage line diagram method described in:
 }
 ```
 
+## Package structure: library vs. webapp
+
+`tanner` has two identities. `plot_stadia()` (and its helpers
+`plot_stadia_general()`, `plot_stadia_lines()`, `plot_stadia_data()`),
+`interpolate_trajectory()`, `find_stage_segments()`, `calculate_sds()`
+and `tnologo()` are the supported general-purpose library API: pure
+functions (or plotting functions taking explicit arguments) that anyone
+can `library(tanner)` and call interactively, covered by unit tests and
+this README’s walkthrough.
+
+`plotter()`, `plotterpro()` and `upload_tryCatch_pro()` are rApache
+request handlers for the existing webapp deployment (see [Production
+deployment (rApache)](#production-deployment-rapache)): they read
+`GET`/`POST`/`FILES` globals injected by rApache at request time and
+aren’t meant to be called interactively from R. They’re held to a lower
+bar — no unit tests, not part of this walkthrough — and kept exported
+only so the existing deployment keeps working.
+
 This README covers three things:
 
 1.  [Calculating SDS in plain R](#1-calculating-sds-in-plain-r) — no web
