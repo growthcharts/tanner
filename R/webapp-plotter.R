@@ -16,6 +16,14 @@
 plotter <- function() {
   setContentType('text/html')
 
+  # the webapp's stage/age <select> fields default to the literal
+  # string "NA" (see puberty.js) for an unfilled row, not an empty
+  # string; as.numeric("NA") correctly returns NA but always raises
+  # "NAs introduced by coercion", which is expected here, not an error
+  parse_numeric_field <- function(x) {
+    suppressWarnings(as.numeric(chartr(",", ".", strsplit(as.character(x), ":")[[1]])))
+  }
+
   gender <- as.character(GET$gender[1])
   name <- as.character(GET$name[1])
   number <- as.integer(GET$number[1])
@@ -28,28 +36,12 @@ plotter <- function() {
   pub.data <- "empty"
 
   if (gender == "M") {
-    age <- as.numeric(chartr(
-      ",",
-      ".",
-      strsplit(as.character(GET$age[1]), ":")[[1]]
-    ))
-    gen <- as.numeric(chartr(
-      ",",
-      ".",
-      strsplit(as.character(GET$gen[1]), ":")[[1]]
-    ))
-    phb <- as.numeric(chartr(
-      ",",
-      ".",
-      strsplit(as.character(GET$phb[1]), ":")[[1]]
-    ))
+    age <- parse_numeric_field(GET$age[1])
+    gen <- parse_numeric_field(GET$gen[1])
+    phb <- parse_numeric_field(GET$phb[1])
     # tv is the raw testicular volume in ml (Prader orchidometer or other
     # measurement); calculateSDS()/plot_stadia() interpolate it directly
-    tv <- as.numeric(chartr(
-      ",",
-      ".",
-      strsplit(as.character(GET$tv[1]), ":")[[1]]
-    ))
+    tv <- parse_numeric_field(GET$tv[1])
 
     bre <- rep(NA, number)
     phg <- rep(NA, number)
@@ -59,26 +51,10 @@ plotter <- function() {
   }
 
   if (gender == "F") {
-    age <- as.numeric(chartr(
-      ",",
-      ".",
-      strsplit(as.character(GET$age[1]), ":")[[1]]
-    ))
-    bre <- as.numeric(chartr(
-      ",",
-      ".",
-      strsplit(as.character(GET$bre[1]), ":")[[1]]
-    ))
-    phg <- as.numeric(chartr(
-      ",",
-      ".",
-      strsplit(as.character(GET$phg[1]), ":")[[1]]
-    ))
-    men <- as.numeric(chartr(
-      ",",
-      ".",
-      strsplit(as.character(GET$men[1]), ":")[[1]]
-    ))
+    age <- parse_numeric_field(GET$age[1])
+    bre <- parse_numeric_field(GET$bre[1])
+    phg <- parse_numeric_field(GET$phg[1])
+    men <- parse_numeric_field(GET$men[1])
 
     gen <- rep(NA, number)
     phb <- rep(NA, number)
