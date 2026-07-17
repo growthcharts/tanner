@@ -9,3 +9,5 @@ README.knit.md
 /.quarto/
 **/*.quarto_ipynb
 /docs/
+/doc/
+/Meta/
