@@ -8,3 +8,4 @@ README.html
 README.knit.md
 /.quarto/
 **/*.quarto_ipynb
+/docs/

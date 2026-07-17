@@ -7,3 +7,6 @@
 ^_quarto\.yml$
 ^man/figures$
 ^.quarto$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$

@@ -1,0 +1,37 @@
+url: https://growthcharts.github.io/tanner/
+
+home:
+  title: tanner
+  description: >
+    Puberty stage line diagrams and age-conditional standard deviation
+    scores (SDS) for Tanner pubertal stages, against the Dutch 1997
+    growth-study references.
+
+reference:
+- title: Plotting & analysis
+  desc: >
+    The supported general-purpose library API: pure functions (or plotting
+    functions taking explicit arguments) that anyone can library(tanner)
+    and call interactively.
+  contents:
+  - plot_stadia
+  - plot_stadia_general
+  - plot_stadia_lines
+  - plot_stadia_data
+  - interpolate_trajectory
+  - find_stage_segments
+  - calculate_sds
+  - tnologo
+
+- title: Reference data
+  contents:
+  - nl1997
+  - nl1997_lines
+
+- title: Webapp internals
+  desc: >
+    rApache request handlers for the existing webapp deployment; not meant
+    to be called interactively from R.
+  contents:
+  - has_concept("webapp-internals")
+  - plotdumpdir

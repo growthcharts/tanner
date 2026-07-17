@@ -12,6 +12,8 @@ Description: Plots Tanner pubertal stage measurements (genital, pubic hair,
     be entered as a raw orchidometer reading in ml. Implements the method
     of van Buuren and Ooms (2009) <doi:10.1002/sim.3567>.
 License: MIT + file LICENSE
+URL: https://github.com/growthcharts/tanner, https://growthcharts.github.io/tanner/
+BugReports: https://github.com/growthcharts/tanner/issues
 Encoding: UTF-8
 Depends:
     R (>= 3.5.0)
