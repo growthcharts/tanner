@@ -361,6 +361,34 @@ plot_stadia_lines <- function(plotlines, colors, sex, ref) {
   }
 }
 
+#' Snap raw testicular volume readings to the nearest Prader bead curve
+#'
+#' Internal helper used by \code{\link{plot_stadia_data}} to trace a tv
+#' trajectory along the single nearest reference curve, since \code{tv} is
+#' recorded as a raw ml reading rather than one of the 12 Prader bead
+#' volumes. Unlike \code{\link{calculate_sds}}'s tv handling (which
+#' interpolates continuously between the two surrounding beads), this
+#' snaps to whichever bead is closest, since a trajectory line can only
+#' follow one reference curve at a time.
+#'
+#' @param ml Vector of raw testicular volume readings, in ml.
+#' @param refy_colnames Column names of the tv reference curves (e.g.
+#'   \code{"T1"}, \code{"T2"}, ..., \code{"T25"}), i.e.
+#'   \code{colnames(ref$tv[, -1])} (see \code{\link{nl1997_lines}}), with
+#'   the leading \code{"age"} column already dropped.
+#' @return Integer vector the same length as \code{ml}: the column index
+#'   (into \code{refy_colnames}) of the nearest bead curve, or \code{NA}
+#'   where \code{ml} is \code{NA}.
+#' @keywords internal
+snap_tv_to_nearest_bead <- function(ml, refy_colnames) {
+  ml_curves <- as.numeric(sub("^T", "", refy_colnames))
+  vapply(
+    ml,
+    function(x) if (is.na(x)) NA_integer_ else which.min(abs(ml_curves - x)),
+    integer(1)
+  )
+}
+
 #' Draw a person's pubertal stage trajectory on a puberty stadia plot
 #'
 #' Internal helper used by \code{\link{plot_stadia}} to draw a single
@@ -417,14 +445,7 @@ plot_stadia_data <- function(ages, pubs, sex, type, colors, ref) {
     if (type[3]) {
       col <- colors[3]
       refy <- ref$tv[, -1]
-      # tv is recorded as raw ml; snap to the nearest reference curve
-      # (T1, T2, ..., T25 -> 1, 2, ..., 25 ml) for tracing the trajectory
-      ml_curves <- as.numeric(sub("^T", "", colnames(refy)))
-      stages <- vapply(
-        unlist(pubs[, "tv"]),
-        function(ml) if (is.na(ml)) NA_integer_ else which.min(abs(ml_curves - ml)),
-        integer(1)
-      )
+      stages <- snap_tv_to_nearest_bead(unlist(pubs[, "tv"]), colnames(refy))
       curve <- interpolate_trajectory(refx = xgrid, refy = refy, patx = ages, pats = stages)
       lines(curve, lwd = 2.5, col = col)
       points(
