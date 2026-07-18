@@ -10,9 +10,7 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="tanner_files/libs/quarto-html/popper.min.js"></script><script src="tanner_files/libs/quarto-html/tippy.umd.min.js"></script><link href="tanner_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="tanner_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="tanner: stage line diagrams and SDS for Tanner pubertal stages">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="tanner: stage line diagrams and SDS for Tanner pubertal stages">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -45,44 +43,56 @@
 
 
   </div>
-</nav><div class="container template-quarto">
+</nav><div class="container template-article">
+
+
+
+
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>tanner: stage line diagrams and SDS for Tanner pubertal stages</h1>
-
-
-
-
-      <small class="dont-index">Source: <a href="https://github.com/growthcharts/tanner/blob/master/vignettes/tanner.qmd" class="external-link"><code>vignettes/tanner.qmd</code></a></small>
-      <div class="d-none name"><code></code></div>
+            
+      
+      <small class="dont-index">Source: <a href="https://github.com/growthcharts/tanner/blob/master/vignettes/tanner.Rmd" class="external-link"><code>vignettes/tanner.Rmd</code></a></small>
+      <div class="d-none name"><code>tanner.Rmd</code></div>
     </div>
 
-
-
-
-
-
-    <p>This vignette covers material the README doesn’t have room for: a fuller <code><a href="../reference/plot_stadia.html">plot_stadia()</a></code> walkthrough across its main argument combinations, how raw testicular volume (<code>tv</code>) readings in ml are converted to a stage for plotting and SDS, and the statistical method behind <code><a href="../reference/calculate_sds.html">calculate_sds()</a></code> itself. For a quick installation and first-example walkthrough, see the <a href="https://github.com/growthcharts/tanner#readme" class="external-link">README</a>.</p>
-<section class="level2"><h2 id="plot_stadia-argument-combinations">
+    
+    
+<p>This vignette covers material the README doesn’t have room for: a
+fuller <code><a href="../reference/plot_stadia.html">plot_stadia()</a></code> walkthrough across its main argument
+combinations, how raw testicular volume (<code>tv</code>) readings in ml
+are converted to a stage for plotting and SDS, and the statistical
+method behind <code><a href="../reference/calculate_sds.html">calculate_sds()</a></code> itself. For a quick
+installation and first-example walkthrough, see the <a href="https://github.com/growthcharts/tanner#readme" class="external-link">README</a>.</p>
+<div class="section level2">
+<h2 id="plot_stadia-argument-combinations">
 <code>plot_stadia()</code>: argument combinations<a class="anchor" aria-label="anchor" href="#plot_stadia-argument-combinations"></a>
 </h2>
-<p><code><a href="../reference/plot_stadia.html">plot_stadia()</a></code> draws one or more patients’ pubertal stage trajectories against the Dutch 1997 reference percentiles. Its main arguments are:</p>
+<p><code><a href="../reference/plot_stadia.html">plot_stadia()</a></code> draws one or more patients’ pubertal stage
+trajectories against the Dutch 1997 reference percentiles. Its main
+arguments are:</p>
 <ul>
 <li>
-<code>type</code>: which of the three stage variables for a sex to plot (for boys: <code>gen</code>, <code>phb</code>, <code>tv</code>; for girls: <code>bre</code>, <code>phg</code>, <code>men</code>).</li>
+<code>type</code>: which of the three stage variables for a sex to
+plot (for boys: <code>gen</code>, <code>phb</code>, <code>tv</code>; for
+girls: <code>bre</code>, <code>phg</code>, <code>men</code>).</li>
 <li>
-<code>plotline</code>: which of the same three reference percentile curves to draw in the background.</li>
+<code>plotline</code>: which of the same three reference percentile
+curves to draw in the background.</li>
 <li>
-<code>colors</code>: the colors used for those three variables, matched positionally to <code>type</code>/<code>plotline</code>.</li>
+<code>colors</code>: the colors used for those three variables,
+matched positionally to <code>type</code>/<code>plotline</code>.</li>
 <li>
-<code>overlay</code>: draw every person in <code>persons</code> on a single graph instead of one plot per person.</li>
+<code>overlay</code>: draw every person in <code>persons</code> on a
+single graph instead of one plot per person.</li>
 <li>
 <code>padid</code>: append the patient id to the plot title.</li>
 </ul>
-<p>A multi-timepoint boy, followed on genital stage, pubic hair, and testicular volume from age 9 to 15:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
+<p>A multi-timepoint boy, followed on genital stage, pubic hair, and
+testicular volume from age 9 to 15:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">boy</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">9.1</span>, <span class="fl">10.2</span>, <span class="fl">11.3</span>, <span class="fl">12.1</span>, <span class="fl">12.9</span>, <span class="fl">13.8</span>, <span class="fl">14.6</span>, <span class="fl">15.2</span><span class="op">)</span>,</span>
@@ -101,20 +111,27 @@
 <span>  title <span class="op">=</span> <span class="st">"Boy 1: genital, pubic hair &amp; testicular volume"</span>,</span>
 <span>  padid <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
-<div>
-<figure><p><img src="tanner_files/figure-html/multi-stage-boy-1.png" style="width:100.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Here <code>plotline</code> is all <code>FALSE</code>, so only the patient’s own trajectories are drawn, without the background reference percentile curves — cleaner when several trajectories share one plot. The background curves (<code>plotline</code>) are independent of which trajectories are actually drawn (<code>type</code>): you can turn them back on to show, say, the <code>tv</code> trajectory alone against all three reference curves for context, with <code>type = c(FALSE, FALSE, TRUE)</code> and <code>plotline = c(TRUE, TRUE, TRUE)</code>.</p>
-<section class="level3"><h3 id="comparing-several-patients-with-overlay">Comparing several patients with <code>overlay</code>
-<a class="anchor" aria-label="anchor" href="#comparing-several-patients-with-overlay"></a>
+<p><img src="tanner_files/figure-html/multi-stage-boy-1.png" class="r-plt" alt="" width="100%"></p>
+<p>Here <code>plotline</code> is all <code>FALSE</code>, so only the
+patient’s own trajectories are drawn, without the background reference
+percentile curves — cleaner when several trajectories share one plot.
+The background curves (<code>plotline</code>) are independent of which
+trajectories are actually drawn (<code>type</code>): you can turn them
+back on to show, say, the <code>tv</code> trajectory alone against all
+three reference curves for context, with
+<code>type = c(FALSE, FALSE, TRUE)</code> and
+<code>plotline = c(TRUE, TRUE, TRUE)</code>.</p>
+<div class="section level3">
+<h3 id="comparing-several-patients-with-overlay">Comparing several patients with <code>overlay</code><a class="anchor" aria-label="anchor" href="#comparing-several-patients-with-overlay"></a>
 </h3>
-<p><code>overlay = TRUE</code> draws every person named in <code>persons</code> on one shared plot instead of a separate plot per person. Because a single plot only has one set of reference curves, <code>overlay</code> also takes <code>ovsex</code> to pick which sex’s percentiles to draw in the background — mixing sexes on one overlay plot only makes sense if you’re comparing trajectories against a single reference (or turning <code>plotline</code> off entirely):</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
+<p><code>overlay = TRUE</code> draws every person named in
+<code>persons</code> on one shared plot instead of a separate plot per
+person. Because a single plot only has one set of reference curves,
+<code>overlay</code> also takes <code>ovsex</code> to pick which sex’s
+percentiles to draw in the background — mixing sexes on one overlay plot
+only makes sense if you’re comparing trajectories against a single
+reference (or turning <code>plotline</code> off entirely):</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">boys</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span>
 <span>  age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">9</span>, <span class="fl">11</span>, <span class="fl">13</span>, <span class="fl">15</span>, <span class="fl">10</span>, <span class="fl">12</span>, <span class="fl">14</span>, <span class="fl">16</span><span class="op">)</span>,</span>
@@ -134,162 +151,138 @@
 <span>  title <span class="op">=</span> <span class="st">"Genital stage, two boys overlaid"</span>,</span>
 <span>  padid <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output-display">
-<div>
-<figure><p><img src="tanner_files/figure-html/overlay-boys-1.png" style="width:100.0%"></p>
-</figure>
+<p><img src="tanner_files/figure-html/overlay-boys-1.png" class="r-plt" alt="" width="100%"></p>
 </div>
 </div>
-</div>
-</section></section><section class="level2"><h2 id="testicular-volume-a-raw-ml-reading-not-a-bead-index">Testicular volume: a raw ml reading, not a bead index<a class="anchor" aria-label="anchor" href="#testicular-volume-a-raw-ml-reading-not-a-bead-index"></a>
+<div class="section level2">
+<h2 id="testicular-volume-a-raw-ml-reading-not-a-bead-index">Testicular volume: a raw ml reading, not a bead index<a class="anchor" aria-label="anchor" href="#testicular-volume-a-raw-ml-reading-not-a-bead-index"></a>
 </h2>
-<p><code>tv</code> (testicular volume) is recorded as a raw reading in <strong>ml</strong>, typically from a 12-point Prader orchidometer (1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25 ml), but neither <code><a href="../reference/calculate_sds.html">calculate_sds()</a></code> nor <code><a href="../reference/plot_stadia.html">plot_stadia()</a></code> require the reading to land exactly on one of those 12 bead volumes — any plausible ml value works directly, with no recoding step.</p>
-<p>The two functions handle a between-bead reading differently, because they answer different questions:</p>
+<p><code>tv</code> (testicular volume) is recorded as a raw reading in
+<strong>ml</strong>, typically from a 12-point Prader orchidometer (1,
+2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25 ml), but neither
+<code><a href="../reference/calculate_sds.html">calculate_sds()</a></code> nor <code><a href="../reference/plot_stadia.html">plot_stadia()</a></code> require the
+reading to land exactly on one of those 12 bead volumes — any plausible
+ml value works directly, with no recoding step.</p>
+<p>The two functions handle a between-bead reading differently, because
+they answer different questions:</p>
 <ul>
-<li><p><strong><code><a href="../reference/calculate_sds.html">calculate_sds()</a></code></strong> needs a genuine percentile for the exact ml value, so it interpolates continuously. Internally it maps the raw ml reading onto a continuous <em>bead-index</em> scale (bead 1 = the T1/T2 curve<a class="footnote-ref" role="doc-noteref" tabindex="0" data-bs-toggle="popover" data-bs-content='&lt;p&gt;&lt;code&gt;&lt;a href="../reference/calculate_sds.html"&gt;calculate_sds()&lt;/a&gt;&lt;/code&gt;’s &lt;code&gt;nl1997$tv&lt;/code&gt; reference starts at the T2 curve (no T1 column); &lt;code&gt;&lt;a href="../reference/plot_stadia.html"&gt;plot_stadia()&lt;/a&gt;&lt;/code&gt;’s &lt;code&gt;nl1997_lines$tv&lt;/code&gt; reference (used to draw the percentile lines) additionally has a T1 curve. Both handle this transparently — it only matters if you’re reading the reference data directly.&lt;/p&gt;'><sup>1</sup></a>, bead 2 = the next curve, and so on), rather than ml itself, because the beads are not evenly spaced in ml (1, 2, 3, 4, 5, 6, 8, 10, … — note the jump from 6 to 8). Interpolating in raw ml would make the SDS curve jump discontinuously right at each bead threshold; interpolating in bead index instead keeps it smooth across the whole ml range.</p></li>
-<li><p><strong><code><a href="../reference/plot_stadia.html">plot_stadia()</a></code></strong> (via the internal <code><a href="../reference/plot_stadia_data.html">plot_stadia_data()</a></code>) draws a trajectory as a single line following one reference curve, so a between-bead reading is <em>snapped</em> to whichever bead curve is nearest, rather than interpolated. A trajectory line can only trace one curve at a time.</p></li>
+<li><p><strong><code><a href="../reference/calculate_sds.html">calculate_sds()</a></code></strong> needs a genuine
+percentile for the exact ml value, so it interpolates continuously.
+Internally it maps the raw ml reading onto a continuous
+<em>bead-index</em> scale (bead 1 = the T1/T2 curve<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content='&lt;p&gt;&lt;code&gt;&lt;a href="../reference/calculate_sds.html"&gt;calculate_sds()&lt;/a&gt;&lt;/code&gt;’s &lt;code&gt;nl1997$tv&lt;/code&gt;
+reference starts at the T2 curve (no T1 column);
+&lt;code&gt;&lt;a href="../reference/plot_stadia.html"&gt;plot_stadia()&lt;/a&gt;&lt;/code&gt;’s &lt;code&gt;nl1997_lines$tv&lt;/code&gt; reference
+(used to draw the percentile lines) additionally has a T1 curve. Both
+handle this transparently — it only matters if you’re reading the
+reference data directly.&lt;/p&gt;'><sup>1</sup></a>, bead 2 = the next
+curve, and so on), rather than ml itself, because the beads are not
+evenly spaced in ml (1, 2, 3, 4, 5, 6, 8, 10, … — note the jump from 6
+to 8). Interpolating in raw ml would make the SDS curve jump
+discontinuously right at each bead threshold; interpolating in bead
+index instead keeps it smooth across the whole ml range.</p></li>
+<li><p><strong><code><a href="../reference/plot_stadia.html">plot_stadia()</a></code></strong> (via the internal
+<code><a href="../reference/plot_stadia_data.html">plot_stadia_data()</a></code>) draws a trajectory as a single line
+following one reference curve, so a between-bead reading is
+<em>snapped</em> to whichever bead curve is nearest, rather than
+interpolated. A trajectory line can only trace one curve at a
+time.</p></li>
 </ul>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># 11ml is strictly between the T10 and T12 Prader bead curves; age must</span></span>
 <span><span class="co"># be supplied per stage value (no recycling), so it's repeated here</span></span>
 <span><span class="fu"><a href="../reference/calculate_sds.html">calculate_sds</a></span><span class="op">(</span>age <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">13</span>, <span class="fl">13</span>, <span class="fl">13</span><span class="op">)</span>, stage <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">11</span>, <span class="fl">12</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"tv"</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.3163986 0.4806011 0.6589934</code></pre>
+<pre><code><span><span class="co">## [1] 0.3163986 0.4806011 0.6589934</span></span></code></pre>
+<p>The three SDS values increase smoothly and strictly monotonically
+with ml — 11ml’s SDS sits properly between 10ml’s and 12ml’s, rather
+than jumping or repeating a neighbor’s value.</p>
 </div>
-</div>
-<p>The three SDS values increase smoothly and strictly monotonically with ml — 11ml’s SDS sits properly between 10ml’s and 12ml’s, rather than jumping or repeating a neighbor’s value.</p>
-</section><section class="level2"><h2 id="the-sds-methodology-mid-p-values-not-lms">The SDS methodology: mid-P values, not LMS<a class="anchor" aria-label="anchor" href="#the-sds-methodology-mid-p-values-not-lms"></a>
+<div class="section level2">
+<h2 id="the-sds-methodology-mid-p-values-not-lms">The SDS methodology: mid-P values, not LMS<a class="anchor" aria-label="anchor" href="#the-sds-methodology-mid-p-values-not-lms"></a>
 </h2>
-<p><code><a href="../reference/calculate_sds.html">calculate_sds()</a></code> implements the <strong>mid-P value method</strong> of van Buuren &amp; Ooms (2009), which is worth understanding explicitly because it is <em>not</em> the LMS/BCCG/BCPE method most R users associate with growth-reference SDS (e.g. <code>centile::y2z()</code>, or the WHO/CDC growth charts). The two methods solve different problems:</p>
+<p><code><a href="../reference/calculate_sds.html">calculate_sds()</a></code> implements the <strong>mid-P value
+method</strong> of van Buuren &amp; Ooms (2009), which is worth
+understanding explicitly because it is <em>not</em> the LMS/BCCG/BCPE
+method most R users associate with growth-reference SDS
+(e.g. <code>centile::y2z()</code>, or the WHO/CDC growth charts). The
+two methods solve different problems:</p>
 <ul>
 <li>
-<strong>LMS-style methods</strong> convert a <em>continuous</em> measurement (height, weight, BMI) to a Z-score against a continuously-varying reference distribution, typically fit via GAMLSS with L (skewness), M (median) and S (coefficient of variation) curves by age.</li>
+<strong>LMS-style methods</strong> convert a <em>continuous</em>
+measurement (height, weight, BMI) to a Z-score against a
+continuously-varying reference distribution, typically fit via GAMLSS
+with L (skewness), M (median) and S (coefficient of variation) curves by
+age.</li>
 <li>
-<strong><code><a href="../reference/calculate_sds.html">calculate_sds()</a></code></strong> converts a <em>discrete/ordinal</em> measurement — a Tanner stage (1 to 5), or a Prader bead-bracketed <code>tv</code> reading — to a Z-score. There is no continuous reference distribution to speak of: the reference data (<code>nl1997</code>) is a set of percentiles, one per age, at which a given fraction of the population has <em>already reached</em> a given stage.</li>
+<strong><code><a href="../reference/calculate_sds.html">calculate_sds()</a></code></strong> converts a
+<em>discrete/ordinal</em> measurement — a Tanner stage (1 to 5), or a
+Prader bead-bracketed <code>tv</code> reading — to a Z-score. There is
+no continuous reference distribution to speak of: the reference data
+(<code>nl1997</code>) is a set of percentiles, one per age, at which a
+given fraction of the population has <em>already reached</em> a given
+stage.</li>
 </ul>
-<p>Concretely, <code>nl1997$gen</code> holds, for each age, the fraction of boys who have <em>not yet</em> reached each genital stage:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<p>Concretely, <code>nl1997$gen</code> holds, for each age, the fraction
+of boys who have <em>not yet</em> reached each genital stage:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">tanner</span><span class="fu">::</span><span class="va"><a href="../reference/nl1997.html">nl1997</a></span><span class="op">$</span><span class="va">gen</span><span class="op">)</span></span></code></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>   age     G2     G3 G4 G5
-1 8.00 0.1152 0.0112  0  0
-2 8.25 0.1317 0.0128  0  0
-3 8.50 0.1494 0.0147  0  0
-4 8.75 0.1681 0.0167  0  0
-5 9.00 0.1875 0.0190  0  0
-6 9.25 0.2079 0.0216  0  0</code></pre>
-</div>
-</div>
-<p>Column <code>T3</code> at age 12, for example, is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">stage</mtext><mo>&lt;</mo><mn>3</mn><mo>∣</mo><mtext mathvariant="normal">age</mtext><mo>=</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(\text{stage} &lt; 3 \mid \text{age}
-= 12)</annotation></semantics></math> — read directly off the reference table (interpolated between the nearest tabulated ages by <code><a href="../reference/calculate_sds.html">calculate_sds()</a></code>).</p>
-<p>A patient observed at stage <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> is treated as a <strong>coarsened observation</strong> of an unobserved, continuous latent variable — the “true” underlying developmental progress — that is uniformly distributed within the probability interval the observed stage covers:</p>
+<pre><code><span><span class="co">##    age     G2     G3 G4 G5</span></span>
+<span><span class="co">## 1 8.00 0.1152 0.0112  0  0</span></span>
+<span><span class="co">## 2 8.25 0.1317 0.0128  0  0</span></span>
+<span><span class="co">## 3 8.50 0.1494 0.0147  0  0</span></span>
+<span><span class="co">## 4 8.75 0.1681 0.0167  0  0</span></span>
+<span><span class="co">## 5 9.00 0.1875 0.0190  0  0</span></span>
+<span><span class="co">## 6 9.25 0.2079 0.0216  0  0</span></span></code></pre>
+<p>Column <code>T3</code> at age 12, for example, is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">stage</mtext><mo>&lt;</mo><mn>3</mn><mo>∣</mo><mtext mathvariant="normal">age</mtext><mo>=</mo><mn>12</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(\text{stage} &lt; 3 \mid \text{age}
+= 12)</annotation></semantics></math> — read directly off the reference
+table (interpolated between the nearest tabulated ages by
+<code><a href="../reference/calculate_sds.html">calculate_sds()</a></code>).</p>
+<p>A patient observed at stage
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+is treated as a <strong>coarsened observation</strong> of an unobserved,
+continuous latent variable — the “true” underlying developmental
+progress — that is uniformly distributed within the probability interval
+the observed stage covers:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>&lt;</mo><mi>c</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>&lt;</mo><mi>c</mi><mo>+</mo><mn>1</mn><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
 [P(Y &lt; c \mid X),\ P(Y &lt; c + 1 \mid X))
 </annotation></semantics></math></p>
-<p>The <strong>mid-P value</strong> is the mean of that latent variable:</p>
+<p>The <strong>mid-P value</strong> is the mean of that latent
+variable:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>c</mi></msub><mo>=</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>&lt;</mo><mi>c</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>=</mo><mi>c</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">
 \pi_c = P(Y &lt; c \mid X) + \frac{P(Y = c \mid X)}{2}
 </annotation></semantics></math></p>
-<p>which is equivalent to the average of the two surrounding “at least” percentiles:</p>
+<p>which is equivalent to the average of the two surrounding “at least”
+percentiles:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>π</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>≥</mo><mi>c</mi><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>P</mi><mo stretchy="false" form="prefix">(</mo><mi>Y</mi><mo>≥</mo><mi>c</mi><mo>+</mo><mn>1</mn><mo>∣</mo><mi>X</mi><mo stretchy="false" form="postfix">)</mo></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">
 \pi_c = \frac{P(Y \geq c \mid X) + P(Y \geq c + 1 \mid X)}{2}
 </annotation></semantics></math></p>
-<p>and converting it to a Z-score is a single <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm()</a></code> call:</p>
+<p>and converting it to a Z-score is a single <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">qnorm()</a></code>
+call:</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><msup><mi mathvariant="normal">Φ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>π</mi><mi>c</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">
 Z = \Phi^{-1}(1 - \pi_c)
 </annotation></semantics></math></p>
-<p>This is why <code><a href="../reference/calculate_sds.html">calculate_sds()</a></code> <strong>averages the surrounding-stage percentiles</strong> rather than looking up a single stage’s percentile directly — the averaging <em>is</em> the mid-P value itself, derived from treating the stage as a coarsened continuous variable, not an ad hoc smoothing step bolted on afterward. The same formula applies unchanged to <code>tv</code>’s continuous ml scale (see above): the only difference is that the two percentiles being averaged come from continuous interpolation along the bead-index scale rather than a lookup at two adjacent integer stages.</p>
-<section class="level3"><h3 id="reference">Reference<a class="anchor" aria-label="anchor" href="#reference"></a>
+<p>This is why <code><a href="../reference/calculate_sds.html">calculate_sds()</a></code> <strong>averages the
+surrounding-stage percentiles</strong> rather than looking up a single
+stage’s percentile directly — the averaging <em>is</em> the mid-P value
+itself, derived from treating the stage as a coarsened continuous
+variable, not an ad hoc smoothing step bolted on afterward. The same
+formula applies unchanged to <code>tv</code>’s continuous ml scale (see
+above): the only difference is that the two percentiles being averaged
+come from continuous interpolation along the bead-index scale rather
+than a lookup at two adjacent integer stages.</p>
+<div class="section level3">
+<h3 id="reference">Reference<a class="anchor" aria-label="anchor" href="#reference"></a>
 </h3>
-<p>van Buuren, S. and Ooms, J.C.L. (2009). Stage line diagram: An age-conditional reference diagram for tracking development. <em>Statistics in Medicine</em>, 28(11), 1569–1579. <a href="https://doi.org/10.1002/sim.3567" class="external-link uri">https://doi.org/10.1002/sim.3567</a></p>
-</section></section><script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
-        }
-      }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'light-border',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config);
-    }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
-      } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
-            }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
-        });
-      }
-    }
-  });
-  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+<p>van Buuren, S. and Ooms, J.C.L. (2009). Stage line diagram: An
+age-conditional reference diagram for tracking development.
+<em>Statistics in Medicine</em>, 28(11), 1569–1579. <a href="https://doi.org/10.1002/sim.3567" class="external-link uri">https://doi.org/10.1002/sim.3567</a></p>
+</div>
+</div>
+
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
+
 
 
     <footer><div class="pkgdown-footer-left">
