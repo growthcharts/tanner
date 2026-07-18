@@ -1,13 +1,13 @@
 ---
 title: "tanner: stage line diagrams and SDS for Tanner pubertal stages"
+output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{tanner: stage line diagrams and SDS for Tanner pubertal stages}
-  %\VignetteEngine{quarto::html}
+  %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r}
-#| include: false
+```{r, include = FALSE}
 library(tanner)
 # render at plot_stadia()'s native A4-landscape device size (matching
 # README.qmd) since plot_stadia_general() places text at hardcoded

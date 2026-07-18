@@ -32,14 +32,20 @@
   unsupported and can silently truncate, warn, produce `NA`s, or error
   depending on `type`.
 
-* Added `vignettes/tanner.qmd`, covering a fuller `plot_stadia()`
+* Added `vignettes/tanner.Rmd`, covering a fuller `plot_stadia()`
   walkthrough across its `type`/`plotline`/`colors`/`overlay` arguments,
   how raw `tv` (ml) readings are handled differently by
   `calculate_sds()` (continuous interpolation) versus `plot_stadia()`
   (snap to the nearest Prader bead curve), and the mid-P value SDS
   methodology of van Buuren & Ooms (2009) -- including why it is a
   discrete/ordinal method distinct from LMS/BCCG continuous-measurement
-  SDS (e.g. `centile::y2z()`).
+  SDS (e.g. `centile::y2z()`). Originally written as a Quarto vignette
+  (`tanner.qmd`, `%\VignetteEngine{quarto::html}`); converted to
+  classic `knitr::rmarkdown` (`VignetteBuilder: knitr`) after CI
+  revealed an unresolved upstream Windows-only bug in the Quarto
+  vignette engine (see "Continuous integration" below) that would have
+  blocked CRAN submission, since CRAN's own build machines check
+  Windows.
 
 * Added a "Package structure" section to the README distinguishing the
   supported general-purpose library API (`plot_stadia*`,
@@ -80,14 +86,16 @@
 ## Continuous integration
 
 * Added `.github/workflows/R-CMD-check.yaml` (a standard R CMD check
-  matrix across macOS/Ubuntu) and `.github/workflows/pkgdown.yaml`
+  matrix across macOS/Windows/Ubuntu) and `.github/workflows/pkgdown.yaml`
   (builds and deploys the pkgdown site to GitHub Pages on push to
-  `master`). `windows-latest` is intentionally excluded from the check
-  matrix: the `quarto::html` vignette engine hits an unresolved
-  upstream Windows-only bug during `R CMD build` (the Quarto subprocess
-  can't see the temporary library `R CMD build` just installed the
-  package into; r-lib/rcmdcheck#236). The rApache webapp handlers never
-  ran on Windows either, so this isn't a real coverage gap.
+  `master`). `windows-latest` was briefly excluded from the check
+  matrix after CI revealed that the `quarto::html` vignette engine
+  hits an unresolved upstream Windows-only bug during `R CMD build`
+  (the Quarto subprocess can't see the temporary library `R CMD build`
+  just installed the package into; r-lib/rcmdcheck#236); re-added once
+  the vignette was converted to classic `knitr::rmarkdown` (see
+  "Documentation" above), which doesn't hit this bug since it renders
+  in-process rather than via an external Quarto subprocess.
 
 * `_pkgdown.yml` now sets `template: bootstrap: 5` (Quarto-rendered
   articles require it; the default Bootstrap 3 made the pkgdown site
