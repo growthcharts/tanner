@@ -3,8 +3,9 @@ Type: Package
 Title: Puberty Stage Line Diagrams and SDS for Tanner Pubertal Stages
 Version: 1.8.0
 Date: 2026-07-18
-Author: Stef van Buuren, Jeroen Ooms
-Maintainer: Stef van Buuren <stef.vanbuuren@tno.nl>
+Authors@R: c(
+    person("Stef", "van Buuren", , "stef.vanbuuren@tno.nl", role = c("aut", "cre")),
+    person("Jeroen", "Ooms", role = "aut"))
 Description: Plots Tanner pubertal stage measurements (genital, pubic hair,
     testicular volume, breast, menarche) against Dutch 1997 growth-study
     references as stage line diagrams, and converts observed stages to
