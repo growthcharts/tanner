@@ -255,6 +255,52 @@ This is the same calculation [Puberty
 Pro](#3-producing-bulk-diagrams-with-puberty-pro) runs for every
 uploaded dataset.
 
+### The other direction: age at a target SDS
+
+`calculate_age(z, stage, type)` inverts `calculate_sds()`: given a
+target SDS (or percentile, via `qnorm(p)`) and a pubertal stage, it
+finds the age at which the reference population reaches that stage at
+that SDS. This is useful for questions like “at what age does the median
+(50th percentile) boy reach genital stage 3?”, the reverse of “what’s
+this boy’s SDS at age 12?”:
+
+``` r
+# age at which the reference population's median (z = 0) boy reaches
+# genital stage 3
+calculate_age(z = 0, stage = 3, type = "gen")
+```
+
+    [1] 13.4
+
+``` r
+# round-trips with calculate_sds(): the SDS of a 12-year-old at stage 3...
+z <- calculate_sds(age = 12, stage = 3, type = "gen")
+z
+```
+
+    [1] 1.11
+
+``` r
+# ...and the age implied by that same SDS
+calculate_age(z = z, stage = 3, type = "gen")
+```
+
+    [1] 12
+
+It’s vectorized like `calculate_sds()`, so a set of target percentiles
+(e.g. the 10th, 50th and 90th) can be inverted in one call:
+
+``` r
+calculate_age(z = qnorm(c(0.1, 0.5, 0.9)), stage = 3, type = "gen")
+```
+
+    [1] 15.2 13.4 11.8
+
+`stage = 1` has no defined age (every child starts there, so there’s no
+age at which the population “reaches” it) and `type = "tv"` isn’t
+supported yet — both return `NA`/an error respectively; see
+`?calculate_age` for details.
+
 ## 2. Running the local mock web app
 
 [inst/webapps/](inst/webapps/) ships two browser frontends (`puberty`

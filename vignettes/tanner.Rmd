@@ -214,6 +214,35 @@ continuous ml scale (see above): the only difference is that the two
 percentiles being averaged come from continuous interpolation along the
 bead-index scale rather than a lookup at two adjacent integer stages.
 
+### Inverting the formula: `calculate_age()`
+
+`calculate_age(z, stage, type)` runs this same mid-P equation in reverse.
+Where `calculate_sds()` fixes age and stage and solves for $Z$,
+`calculate_age()` fixes stage and a target $Z$ and solves for age — the
+one unknown left in
+$Z = \Phi^{-1}\!\left(1 - \frac{P(Y \geq c \mid X) + P(Y \geq c + 1 \mid X)}{2}\right)$
+once $Z$ and $c$ are given. Both $P(Y \geq c \mid X)$ and
+$P(Y \geq c+1 \mid X)$ increase monotonically with age for every `type`
+`calculate_age()` supports, so the equation has at most one root in age,
+found numerically via `uniroot()`:
+
+```{r calculate-age}
+# age at which the reference population's median (z = 0) boy reaches
+# genital stage 3
+calculate_age(z = 0, stage = 3, type = "gen")
+
+# round-trips with calculate_sds()
+z <- calculate_sds(age = 12, stage = 3, type = "gen")
+calculate_age(z = z, stage = 3, type = "gen")
+```
+
+`stage = 1` is excluded by construction: $P(Y \geq 1 \mid X) = 1$ for
+every age (everybody starts at the lowest stage), so the mid-P equation
+above never pins down a unique age for it. `type = "tv"` is not yet
+supported, since inverting `calculate_sds()`'s continuous bead-index
+interpolation (rather than a simple integer-stage lookup) is a harder
+root-finding problem than the one solved here.
+
 ### Reference
 
 van Buuren, S. and Ooms, J.C.L. (2009). Stage line diagram: An
