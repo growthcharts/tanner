@@ -26,6 +26,7 @@ reference:
   - interpolate_trajectory
   - find_stage_segments
   - calculate_sds
+  - calculate_age
   - tnologo
 
 - title: Reference data

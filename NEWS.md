@@ -1,3 +1,13 @@
+# tanner 1.8.0.9999
+
+## New features
+
+* Added `calculate_age()`, the inverse of `calculate_sds()`: given a target
+  SDS (or percentile) and a pubertal stage, finds the age at which the
+  reference population's mid-P value for that stage equals the target.
+  Supports `type`s `"gen"`, `"phb"`, `"bre"`, `"phg"` and `"men"`;
+  `"tv"` is not yet supported (see function documentation).
+
 # tanner 1.8.0
 
 ## Bug fixes

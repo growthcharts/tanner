@@ -8,6 +8,6 @@
 #' @importFrom grDevices dev.off pdf png rgb
 #' @importFrom graphics abline axis box lines matlines mtext par plot points polygon text title
 #' @importFrom haven read_sav
-#' @importFrom stats approx qnorm runif
+#' @importFrom stats approx qnorm runif uniroot
 #' @importFrom utils dump.frames read.csv read.table write.csv write.table
 NULL

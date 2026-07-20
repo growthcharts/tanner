@@ -1,8 +1,8 @@
 Package: tanner
 Type: Package
 Title: Puberty Stage Line Diagrams and SDS for Tanner Pubertal Stages
-Version: 1.8.0
-Date: 2026-07-18
+Version: 1.8.0.9999
+Date: 2026-07-20
 Authors@R: c(
     person("Stef", "van Buuren", , "stef.vanbuuren@tno.nl", role = c("aut", "cre")),
     person("Jeroen", "Ooms", role = "aut"))
