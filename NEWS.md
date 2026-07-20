@@ -8,6 +8,29 @@
   Supports `type`s `"gen"`, `"phb"`, `"bre"`, `"phg"` and `"men"`;
   `"tv"` is not yet supported (see function documentation).
 
+* Added a `prob_*` family of four functions distinguishing the different
+  stage-probability quantities that share the name "percentile" in
+  casual use, plus `calculate_age_equivalent()` built on top of them for
+  pubertal-timing estimates:
+  - `prob_geq_stage(age, stage, type)`: `P(Y>=stage|age)`, cumulative,
+    "at least this stage or beyond".
+  - `prob_lt_stage()`: `P(Y<stage|age)`, the complement,
+    `1 - prob_geq_stage()`.
+  - `prob_in_stage()`: `P(Y=stage|age)`, the point-mass probability of
+    currently being in exactly that stage,
+    `prob_geq_stage(stage) - prob_geq_stage(stage+1)`.
+  - `prob_mid()`: the mid-P value `pi_c = P(Y<c|X) + P(Y=c|X)/2` that
+    `calculate_sds()` converts to a Z-score,
+    `prob_lt_stage(stage) + 0.5*prob_in_stage(stage)`.
+
+  `calculate_age_equivalent()` is a percentile-matching pubertal-timing
+  estimate built on `prob_geq_stage()`. It deliberately does not pair
+  with `calculate_sds()`/`calculate_age()` as an inverse: feeding a
+  stage's own mid-P-derived SDS back through `calculate_age()` is
+  tautological (it just returns the original age), so timing estimates
+  need the single-stage cumulative probability instead -- see the
+  function documentation for the worked example and reasoning.
+
 # tanner 1.8.0
 
 ## Bug fixes

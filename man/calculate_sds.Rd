@@ -45,14 +45,17 @@ Implements the mid-P value method of van Buuren & Ooms (2009), equation
 (6): treating the observed stage \code{c} as a coarsened version of a
 continuous latent variable, uniformly distributed within the stage's
 probability interval \code{[P(Y<c|X), P(Y<c+1|X))}. The mid-P value
-\code{pi_c = P(Y<c|X) + P(Y=c|X)/2} is the mean of that latent variable,
-and \code{Z = qnorm(1 - pi_c) = qnorm(1 - (P(Y>=c|X) + P(Y>=c+1|X))/2)}
-converts it to a Z-score/SDS. This is why the SDS averages the
-surrounding-stage percentiles rather than looking up a single stage's
-percentile directly: the averaging is the mid-P value itself, not an ad
-hoc smoothing step. The same formula applies to \code{tv}'s 12 Prader
-bead categories, treating each raw ml reading as belonging to the
-bead-category interval it falls into (see below).
+\code{pi_c = P(Y<c|X) + P(Y=c|X)/2} is the mean of that latent variable
+(see \code{\link{prob_mid}}, which computes the algebraically related
+quantity \code{1 - pi_c = (P(Y>=c|X) + P(Y>=c+1|X))/2} that this
+function actually uses below), and \code{Z = qnorm(1 - (P(Y>=c|X) +
+P(Y>=c+1|X))/2)} converts it to a Z-score/SDS. This is why the SDS
+averages the surrounding-stage percentiles rather than looking up a
+single stage's percentile directly: the averaging is (one minus) the
+mid-P value itself, not an ad hoc smoothing step. The same formula
+applies to \code{tv}'s 12 Prader bead categories, treating each raw ml
+reading as belonging to the bead-category interval it falls into (see
+below).
 }
 \examples{
 # a single boy, genital stage 3 at age 12

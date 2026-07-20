@@ -27,6 +27,11 @@ reference:
   - find_stage_segments
   - calculate_sds
   - calculate_age
+  - prob_geq_stage
+  - prob_lt_stage
+  - prob_in_stage
+  - prob_mid
+  - calculate_age_equivalent
   - tnologo
 
 - title: Reference data
