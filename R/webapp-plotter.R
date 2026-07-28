@@ -7,8 +7,9 @@
 #' This function is intended to be called from the rApache web frontend
 #' shipped in \code{inst/webapps}, not interactively from R.
 #'
-#' @return Invisibly writes plot files and prints the generated file name
-#'   stem to the response.
+#' @return Invisibly returns the generated file name stem (also written,
+#'   via \code{cat()}, to the response -- under rApache, standard output
+#'   \emph{is} the HTTP response body).
 #' @family webapp-internals
 #' @export
 plotter <- function() {
@@ -61,7 +62,8 @@ plotter <- function() {
     pub.data <- data.frame(id, age, gen, phb, tv, bre, phg, men, sex)
   }
 
-  options(error = dump.frames)
+  old_opts <- options(error = dump.frames)
+  on.exit(options(old_opts), add = TRUE)
 
   dir.create(plotdumpdir, showWarnings = FALSE, recursive = TRUE)
 
@@ -92,5 +94,7 @@ plotter <- function() {
   )
   dev.off()
 
-  cat(paste("", name, randomnum, sep = "."))
+  response <- paste("", name, randomnum, sep = ".")
+  cat(response)
+  invisible(response)
 }

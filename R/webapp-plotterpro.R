@@ -10,8 +10,9 @@
 #' rApache web frontend shipped in \code{inst/webapps}, not interactively
 #' from R.
 #'
-#' @return Invisibly writes output files and prints a JSON status string
-#'   to the response.
+#' @return Invisibly returns the JSON response string (also written, via
+#'   \code{cat()}, to the response -- under rApache, standard output
+#'   \emph{is} the HTTP response body).
 #' @family webapp-internals
 #' @export
 plotterpro <- function() {
@@ -89,11 +90,8 @@ plotterpro <- function() {
     )
     dev.off()
 
-    cat(
-      "{success:true, file:\"",
-      paste("", name, randomnum, sep = "."),
-      "\"}",
-      sep = ""
+    paste0(
+      "{success:true, file:\"", paste("", name, randomnum, sep = "."), "\"}"
     )
   }
 
@@ -103,10 +101,12 @@ plotterpro <- function() {
     errorString <- gsub("\n", " ", errorString)
     errorString <- paste("R catched an error!", errorString)
     sink()
-    cat("{success:false, error:\"", errorString, "\"}", sep = "")
+    paste0("{success:false, error:\"", errorString, "\"}")
   }
 
-  tryCatch(printSuccess(), error = function(e) {
+  response <- tryCatch(printSuccess(), error = function(e) {
     printFailure(e)
   })
+  cat(response)
+  invisible(response)
 }

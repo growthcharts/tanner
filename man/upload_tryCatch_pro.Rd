@@ -7,15 +7,16 @@
 upload_tryCatch_pro()
 }
 \value{
-Invisibly saves an \code{.RData} file and prints a JSON status
-  string to the response.
+Invisibly returns the HTML/JSON response string (also written,
+  via \code{cat()}, to the response -- under rApache, standard output
+  \emph{is} the HTTP response body).
 }
 \description{
 Validates an uploaded data file (referenced in the rApache \code{FILES}
 request), saves it as an \code{.RData} file in \code{\link{plotdumpdir}},
-and prints a JSON summary of the data per person. This function is
-intended to be called from the rApache web frontend shipped in
-\code{inst/webapps}, not interactively from R.
+and writes a JSON summary of the data per person to the response. This
+function is intended to be called from the rApache web frontend shipped
+in \code{inst/webapps}, not interactively from R.
 }
 \seealso{
 Other webapp-internals: 

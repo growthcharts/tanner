@@ -7,8 +7,9 @@
 plotterpro()
 }
 \value{
-Invisibly writes output files and prints a JSON status string
-  to the response.
+Invisibly returns the JSON response string (also written, via
+  \code{cat()}, to the response -- under rApache, standard output
+  \emph{is} the HTTP response body).
 }
 \description{
 Reads a saved data file (written by \code{\link{upload_tryCatch_pro}})

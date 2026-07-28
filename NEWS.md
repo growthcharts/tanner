@@ -1,5 +1,19 @@
 # tanner 1.8.0
 
+## CRAN resubmission fixes
+
+* `plotter()`, `plotterpro()` and `upload_tryCatch_pro()` now return their
+  HTML/JSON response as a string (invisibly) instead of only writing it
+  via `cat()`. Under rApache, standard output is the actual HTTP response
+  body, so the `cat()` calls remain and the deployment's behavior is
+  unchanged; the return value simply gives a normal R caller (including
+  `R CMD check`'s console-output scanner) an object to work with instead
+  of unsuppressable console text.
+
+* `plotter()` now saves and restores the global `error` option via an
+  immediate `on.exit()` instead of leaving `options(error = dump.frames)`
+  in effect for the rest of the R session after the function returns.
+
 ## Bug fixes
 
 * `calculate_sds(..., type = "tv")` no longer has a discontinuity at

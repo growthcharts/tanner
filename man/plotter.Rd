@@ -7,8 +7,9 @@
 plotter()
 }
 \value{
-Invisibly writes plot files and prints the generated file name
-  stem to the response.
+Invisibly returns the generated file name stem (also written,
+  via \code{cat()}, to the response -- under rApache, standard output
+  \emph{is} the HTTP response body).
 }
 \description{
 Reads pubertal staging data from the rApache \code{GET} request, builds

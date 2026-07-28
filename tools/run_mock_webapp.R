@@ -199,11 +199,15 @@ handle_pubertyupload <- function(req) {
   tmp <- tempfile()
   writeBin(part$content, tmp)
   FILES <<- list(datafile = list(name = part$filename, tmp_name = tmp))
-  out <- capture.output(tanner::upload_tryCatch_pro())
+  # upload_tryCatch_pro() both writes its response via cat() (the rApache
+  # deployment's actual response mechanism) and returns it as a string;
+  # capture the cat() output as well so nothing is lost if the two ever
+  # diverge, but the returned value is the primary path.
+  body <- capture.output(response <- tanner::upload_tryCatch_pro())
   list(
     status = 200L,
     headers = list("Content-Type" = "text/html"),
-    body = paste(out, collapse = "\n")
+    body = if (nzchar(response)) response else paste(body, collapse = "\n")
   )
 }
 
@@ -212,11 +216,11 @@ handle_pubertyproplot <- function(req) {
   body_str <- rawToChar(body_raw)
   params <- parse_query(body_str)
   POST <<- params
-  out <- capture.output(tanner::plotterpro())
+  out <- capture.output(response <- tanner::plotterpro())
   list(
     status = 200L,
     headers = list("Content-Type" = "text/html"),
-    body = paste(out, collapse = "\n")
+    body = if (nzchar(response)) response else paste(out, collapse = "\n")
   )
 }
 
@@ -225,11 +229,11 @@ handle_pubertyplot <- function(req) {
   # GET$gender etc. are indexed with [1] in plotter(), so wrap each
   # value in a one-element vector to mimic rApache's GET list.
   GET <<- lapply(params, function(v) v)
-  out <- capture.output(tanner::plotter())
+  out <- capture.output(response <- tanner::plotter())
   list(
     status = 200L,
     headers = list("Content-Type" = "text/plain"),
-    body = paste(out, collapse = "")
+    body = if (nzchar(response)) response else paste(out, collapse = "")
   )
 }
 
@@ -292,6 +296,13 @@ port <- 7654
 server <- httpuv::startServer(host, port, app)
 puberty_url <- sprintf("http://%s:%d/puberty/", host, port)
 pubertypro_url <- sprintf("http://%s:%d/pubertypro/", host, port)
+
+## this script is a standalone dev tool: only ever run directly by a
+## person choosing to `Rscript`/`source()` it, never sourced or invoked
+## by R CMD check, tests, or examples, and it isn't a package function a
+## caller could invoke programmatically and need to suppress -- so
+## printing the server URLs here is the intended, unavoidable-by-design
+## output of running this script, not console noise from a library call
 cat("Mock webapps running at:\n")
 cat(" ", puberty_url, "\n")
 cat(" ", pubertypro_url, "\n")

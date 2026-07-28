@@ -2,12 +2,13 @@
 #'
 #' Validates an uploaded data file (referenced in the rApache \code{FILES}
 #' request), saves it as an \code{.RData} file in \code{\link{plotdumpdir}},
-#' and prints a JSON summary of the data per person. This function is
-#' intended to be called from the rApache web frontend shipped in
-#' \code{inst/webapps}, not interactively from R.
+#' and writes a JSON summary of the data per person to the response. This
+#' function is intended to be called from the rApache web frontend shipped
+#' in \code{inst/webapps}, not interactively from R.
 #'
-#' @return Invisibly saves an \code{.RData} file and prints a JSON status
-#'   string to the response.
+#' @return Invisibly returns the HTML/JSON response string (also written,
+#'   via \code{cat()}, to the response -- under rApache, standard output
+#'   \emph{is} the HTTP response body).
 #' @family webapp-internals
 #' @export
 upload_tryCatch_pro <- function() {
@@ -253,18 +254,12 @@ upload_tryCatch_pro <- function() {
 
     labels <- "['index','id','sex','N','gen','phb','tv','bre','phg','men']"
 
-    cat("<html><head></head><body>")
-    cat(
-      "{success:true, file:\"",
-      dataFileName,
-      "\", labels:",
-      labels,
-      ",values:",
-      outstring,
-      "}",
-      sep = ""
+    paste0(
+      "<html><head></head><body>",
+      "{success:true, file:\"", dataFileName, "\", labels:", labels,
+      ",values:", outstring, "}",
+      "</body></html>"
     )
-    cat("</body></html>")
   }
 
   printFailure <- function(e) {
@@ -273,14 +268,18 @@ upload_tryCatch_pro <- function() {
     errorString <- toString(e)
     errorString <- gsub("\"", "'", errorString)
     errorString <- gsub("\n", " ", errorString)
-    cat("<html><head></head><body>")
-    cat("{success:false, error:\"", errorString, "\"}", sep = "")
-    cat("</body></html>")
+    paste0(
+      "<html><head></head><body>",
+      "{success:false, error:\"", errorString, "\"}",
+      "</body></html>"
+    )
   }
 
   ### actual function:
 
-  tryCatch(printSuccess(), error = function(e) {
+  response <- tryCatch(printSuccess(), error = function(e) {
     printFailure(e)
   })
+  cat(response)
+  invisible(response)
 }
